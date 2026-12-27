@@ -1,20 +1,25 @@
 # Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-27)  
+**Version:** `v2` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/GQZWH.FDLBM  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25694151  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25695130  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25694150
 
 ## Abstract
 
-For an origin-symmetric convex body, intersect its two translates by plus and minus the midpoint of two independent uniform points, and let $G$ be twice the logarithm of a body's volume minus the logarithm of its covariance determinant and the dimension times $\log 12$. In each fixed dimension $n$ at least two, we prove that near a parallelepiped the expected $G$ of this random intersection is at most twice the original $G$, and that the factor two is optimal. Let $p$ be the fraction of volume missing from a minimum-volume enclosing parallelepiped. For sufficiently small positive $p$, twice the original $G$ minus the expected $G$ is at least a dimension-dependent positive constant times $p^{3/2}\log(1/p)$, of sharp order. The weak comparison at global minimizers of $G$ is equivalent to the sharp symmetric slicing conjecture with its equality cases in that dimension; whether this comparison holds at global minimizers remains open. We also obtain a dual entropy formula for continuous compactly supported densities using triangular matrix fields.
+For an origin-symmetric convex body, intersect its two translates by plus and minus the midpoint of two independent uniform points, and let G be twice the logarithm of a body's volume minus the logarithm of its covariance determinant and the dimension times log 12. In each fixed dimension n at least two, we prove that near a parallelepiped the expected G of this random intersection is at most twice the original G, and that the factor two is optimal. Let p be the fraction of volume missing from a minimum-volume enclosing parallelepiped. For sufficiently small positive p, twice the original G minus the expected G is at least a dimension-dependent positive constant times p^(3/2) log(1/p), of sharp order. The weak comparison at global minimizers of G is equivalent to the sharp symmetric slicing conjecture with its equality cases in that dimension; whether this comparison holds at global minimizers remains open. We also obtain a dual entropy formula for continuous compactly supported densities using triangular matrix fields.
+
+We further establish dimension-free estimates for both G and this random intersection comparison inside the cube [-1, 1]^n. For intersections of the cube with sparse origin-symmetric convex constraints — each involving at most k coordinates, containing the coordinate unit vectors of its own coordinate cube, and excluding at most ε(k, b) > 0 of that cube by volume, with each coordinate appearing in at most b constraints — we prove both the sharp cube bound on the isotropic constant and the random intersection comparison with quantitative gains summed over the constraints. Both inequalities are strict for every proper cut, with no restriction on dimension or total volume loss. For arbitrary origin-symmetric convex bodies in the cube missing a volume fraction p ≤ 1/2 of [-1, 1]^n, we prove a dimension-free expansion of the random intersection comparison with error O(p^β log^2(e/p)), with β = 4/3 in general and β = 8/5 for unconditional bodies. Separately, for unconditional convex bodies in [-1, 1]^n containing all coordinate unit vectors, we prove strict random intersection comparison whenever the positive missing volume fraction p = 1 - |K|/2^n is at most c n^(-1/3), together with a larger explicit lower bound in n and p alone for very small cuts. Finally, we prove sharp variance inequalities, with constants 1/6 and 2/3 in every dimension, for the conditional probabilities of single-endpoint and joint membership in an unconditional convex body given the midpoint of two independent uniform cube points. Neither global conjecture is settled in general.
 
 ## Contents
 
-- `paper/random_intersections_cube_conjecture_v1.pdf`: the paper (v1, 9 pages).
-- `paper/random_intersections_cube_conjecture_v1.tex`: its LaTeX source.
+- `paper/random_intersections_cube_conjecture_v2.pdf`: the paper (v2, 28 pages).
+- `paper/random_intersections_cube_conjecture_v2.tex`: its LaTeX source.
+- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +30,7 @@ For an origin-symmetric convex body, intersect its two translates by plus and mi
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 18:21:32 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 18:21 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_random_intersections_cube_conjecture/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_random_intersections_cube_conjecture/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 18:21:32 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 18:21 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

@@ -1,0 +1,2020 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Random midpoint intersections and the symmetric cube conjecture]{Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A40, 60E15, 94A17}
+\keywords{symmetric cube conjecture, sharp slicing conjecture, isotropic constant, random intersection, symmetric convex bodies, sparse convex constraints, unconditional convex bodies, parallelepipeds, differential entropy, variance inequalities, Rosenblatt transformation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25694151}{December 27, 2026, 18:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GQZWH.FDLBM}{mathpreprints.org/GQZWH.FDLBM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For an origin-symmetric convex body, intersect its two translates by plus and minus the midpoint of two independent uniform points, and let $G$ be twice the logarithm of a body's volume minus the logarithm of its covariance determinant and the dimension times $\log 12$. In each fixed dimension $n$ at least two, we prove that near a parallelepiped the expected $G$ of this random intersection is at most twice the original $G$, and that the factor two is optimal. Let $p$ be the fraction of volume missing from a minimum-volume enclosing parallelepiped. For sufficiently small positive $p$, twice the original $G$ minus the expected $G$ is at least a dimension-dependent positive constant times $p^{3/2}\log(1/p)$, of sharp order. The weak comparison at global minimizers of $G$ is equivalent to the sharp symmetric slicing conjecture with its equality cases in that dimension; whether this comparison holds at global minimizers remains open. We also obtain a dual entropy formula for continuous compactly supported densities using triangular matrix fields.
+
+We further establish dimension-free estimates for both $G$ and this random intersection comparison inside the cube $[-1,1]^n$. For intersections of the cube with sparse origin-symmetric convex constraints---each involving at most $k$ coordinates, containing the coordinate unit vectors of its own coordinate cube, and excluding at most $\epsilon(k,b)>0$ of that cube by volume, with each coordinate appearing in at most $b$ constraints---we prove both the sharp cube bound on the isotropic constant and the random intersection comparison with quantitative gains summed over the constraints. Both inequalities are strict for every proper cut, with no restriction on dimension or total volume loss. For arbitrary origin-symmetric convex bodies in the cube missing a volume fraction $p\le 1/2$ of $[-1,1]^n$, we prove a dimension-free expansion of the random intersection comparison with error $O(p^\beta \log^2(\mathrm e/p))$, with $\beta=4/3$ in general and $\beta=8/5$ for unconditional bodies. Separately, for unconditional convex bodies in $[-1,1]^n$ containing all coordinate unit vectors, we prove strict random intersection comparison whenever the positive missing volume fraction $p=1-|K|/2^n$ is at most $c n^{-1/3}$, together with a larger explicit lower bound in $n$ and $p$ alone for very small cuts. Finally, we prove sharp variance inequalities, with constants $1/6$ and $2/3$ in every dimension, for the conditional probabilities of single-endpoint and joint membership in an unconditional convex body given the midpoint of two independent uniform cube points. Neither global conjecture is settled in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GQZWH.FDLBM}{mathpreprints.org/GQZWH.FDLBM} and \href{https://github.com/david44hello/paper_random_intersections_cube_conjecture/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 18:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25694151}{doi:10.5281/zenodo.25694151} (latest \href{https://doi.org/10.5281/zenodo.25694150}{25694150}) \textperiodcentered{} \href{https://github.com/david44hello/paper_random_intersections_cube_conjecture/tree/v1}{GitHub v1}
+\item \textbf{2026-12-27, 18:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25695130}{doi:10.5281/zenodo.25695130} \textperiodcentered{} \href{https://github.com/david44hello/paper_random_intersections_cube_conjecture/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_random_intersections_cube_conjecture/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Let $K$ be an origin-symmetric convex body with nonempty interior
+in $\R^n$, $n\ge2$ (dimension one is immediate for the cube estimates below). With $U_K$ its uniform law, set
+\[
+ G(K)=2\log|K|-n\log12-\log\det\Cov(U_K),\qquad
+ D_sK=(K-s)\cap(K+s).
+\]
+Here $|K|$ denotes volume and logarithms are natural.
+For independent $X,Y$ of law $U_K$ define
+\[
+       \mathcal D(K)=2G(K)-\E G(D_sK),\qquad s=(X+Y)/2 .
+\]
+The intersection has nonempty interior almost surely and is
+origin-symmetric. Both functionals are invariant under invertible
+linear maps and vanish on parallelepipeds. In every fixed dimension $G$ is bounded by normalizing
+between fixed balls, as recalled in Section~\ref{sec:rigidity}.
+A body is unconditional if changing the signs of any of its coordinates leaves it invariant.
+
+The isotropic constant $L_K=(\det\Cov U_K)^{1/(2n)}/|K|^{1/n}$
+satisfies $G(K)=-2n\log(\sqrt{12}L_K)$. The symmetric cube
+conjecture asks whether $L_K\le 1/\sqrt{12}$, or equivalently $G(K)\ge0$, for every such
+body~\cite[Conjecture~1]{FMS}. A parallelepiped has $G=0$,
+and all its intersections at interior displacements are
+parallelepipeds as well. We study both $G(K)\ge0$ and the random intersection comparison
+$\mathcal D(K)\ge0$.
+\begin{itemize}
+\item In Section~\ref{sec:local} we prove the comparison $\mathcal D(K)\ge0$
+with a quantitative gain near the class of parallelepipeds in each fixed dimension (Theorem~\ref{thm:local}).
+Removing a pair of opposite corners in two coordinates shows
+both the optimal factor two and the sharp order $p(K)^{3/2}\log(1/p(K))$ of the gain, where $p(K)$ is the volume fraction missing from a minimum-volume enclosing parallelepiped.
+\item In Section~\ref{sec:rigidity} we show that the weak
+comparison just at global minimizers of $G$ suffices to prove the
+cube conjecture including rigidity (Theorem~\ref{thm:rigidity}). The geometric step is a
+continuous path to a parallelepiped obtained from repeated
+intersections by taking limits and dilations.
+\item Section~\ref{sec:dual} expresses the comparison in terms of
+the entropy of a normalized sum and the conditional covariance of
+the difference. A variational formula gives a second formulation
+using the divergences of the columns of a triangular matrix field (Theorem~\ref{thm:dual}).
+\item After recording the dimension-free setup and face estimate in Section~\ref{sec:weights}, we prove in Section~\ref{sec:sparse} the symmetric cube conjecture for bodies cut out of $[-1,1]^n$ by small, possibly overlapping, origin-symmetric convex constraints of bounded coordinate size and incidence, each containing the coordinate unit vectors of its own coordinate cube (Theorem~\ref{thm:sparse}). The same local hypotheses give a quantitative inequality for $\mathcal D(K)$, with no restriction on dimension or total volume loss.
+\item In Section~\ref{sec:var} (Theorem~\ref{thm:twoevents}) we bound the variance of the probability of acceptance of a specified endpoint, or of simultaneous acceptance of both endpoints, given their midpoint, for an unconditional convex body in the cube. Both constants ($1/6$ and $2/3$) are sharp in every dimension.
+\item In Section~\ref{sec:expansion} we obtain a dimension-free expansion of $\mathcal D(K)$ with absolute constants for arbitrary origin-symmetric convex bodies in $[-1,1]^n$ missing a volume fraction $p=1-|K|/2^n\le 1/2$ (Theorem~\ref{thm:expansion}). Separately, for unconditional convex bodies in $[-1,1]^n$ with axis contacts, Sections~\ref{sec:mixture}--\ref{sec:twostep} (Theorem~\ref{thm:twostep}) give strict comparison $\mathcal D(K)>0$ for positive missing volume fraction $0<p\le c n^{-1/3}$ via a twentieth moment estimate; we make no claim of optimality for this exponent. Theorem~\ref{thm:polybox} (Section~\ref{sec:polybox}) gives a larger explicit lower bound in terms of $n$ and $p$ alone for very small cuts, whereas the intermediate bound by the variance $V$ in Theorem~\ref{thm:twostep} may be larger.
+\end{itemize}
+At a global minimizer we necessarily have $\mathcal D(K)\le G(K)\le0$,
+since every intersection has value at least the minimum and the
+cube has value zero. Whether equality holds at every minimizer, and whether either global comparison holds in general, remains open. All results in this paper are analytic.
+
+For example, to see why the absence of a bound on total volume loss matters under the sparse hypotheses of Theorem~\ref{thm:sparse}, intersect $[-1,1]^n$ with $|x_i+x_{i+1}|\le2-a$ for $1\le i<n$, with $a>0$ small. Each cut excludes $a^2/4$ in its square and each coordinate occurs at most twice. Keeping only the odd indices shows that the retained volume fraction in $[-1,1]^n$ is at most $(1-a^2/4)^{\lfloor n/2\rfloor}$, which tends to zero exponentially in $n$. Nevertheless the bounds in Section~\ref{sec:sparse} give $G(K)\ge c(n-1)a^2$ and $\mathcal D(K)\ge c(n-1)a^3\log(1/a)$ for an absolute constant $c>0$. The proof assigns the lost mass to faces using only nearby constraints, then bounds the error in the covariance determinant by deleting constraints one coordinate at a time.
+
+In earlier work~\cite{Goel2026TV}, we proved the sharp local slicing and
+entropy inequality for a single even log-concave law within a
+dimension-free total variation neighborhood of the uniform laws on
+centered parallelepipeds. The present paper addresses both the change in $G$ under the random midpoint intersection
+$K\mapsto D_s K$ (establishing a sharp local factor-two estimate in
+each fixed dimension, a fixed-dimensional reduction at global
+minimizers with equality cases, an entropy dual formula, sharp midpoint variance bounds, a dimension-free expansion, and a separate unconditional polynomial neighborhood through missing fraction $c n^{-1/3}$) and the direct symmetric cube bound under sparse overlapping convex constraints where the total retained volume in the cube can be arbitrarily small, without assuming proximity in total variation to any uniform parallelepiped. Neither paper requires or supersedes the other.
+
+\section{The comparison near a parallelepiped}\label{sec:local}
+
+Define the relative volume loss by
+\[
+       p=p(K)=1-\frac{|K|}{\min_{Q\supseteq K}|Q|},
+\]
+where $Q$ runs over parallelepipeds. The minimum is attained by
+compactness in the polar formulation below, and $p=0$ precisely
+for parallelepipeds by inclusion and equality of volumes.
+This quantity and
+$\mathcal D(K)$ are invariant under invertible linear maps.
+
+\begin{theorem}\label{thm:local}
+For every $n\ge2$ there exist $c_n,\epsilon_n>0$ such that
+for every origin-symmetric convex body $K\subset\R^n$ with nonempty
+interior and $0<p(K)<\epsilon_n$,
+\begin{equation}\label{eq:local1}
+       \mathcal D(K)\ge c_n p(K)^{3/2}\log(1/p(K)).
+\end{equation}
+Put $K_a=[-1,1]^n\cap\{|x_1+x_2|\le 2-a\}$, $0<a<1$.
+With $p=p(K_a)$, independent uniform points $X,Y$ of $K_a$
+and $s=(X+Y)/2$, as $a\downarrow0$ we have
+\[
+ \frac{\mathcal D(K_a)}{p^{3/2}\log(1/p)}\longrightarrow 8,\qquad
+ \frac{\E G(D_s K_a)}{G(K_a)}\longrightarrow 2.
+\]
+Thus both the order in $p$ and the factor two are sharp.
+\end{theorem}
+
+The proof retains the entire region removed from the box. This
+makes the error estimate uniform even for deformations supported
+near the edges. Constants in this section may depend on dimension
+and may change from line to line.
+
+\subsection*{Linearization on the entire missing set}
+
+Normalize a minimum-volume circumscribed parallelepiped to $Q=[-1,1]^n$. By symmetry a centered one suffices. Its defining covectors maximize the absolute determinant of $n$ points of the polar, so a maximizer exists and $e_i\in K$ by replacing row $i$ by any point of the normalized polar. Write $\mu$ for uniform probability on $Q$ and $A=Q\setminus K$. For small $p$ we have $(1-o_n(1))Q\subset K$ uniformly. Indeed a separating direction excluding a point of $(1-\delta)Q$ removes a corner box of side $\delta$ from $Q$, by scaling the covector to have $\ell_1$ norm one.
+
+Write $D(x)=3|x|^2-(n+2)$. If $H\subseteq Q$ is any centered symmetric convex body and $\rho=\mu(Q\setminus H)$, then
+\begin{equation}
+             G(H)=\int_{Q\setminus H}D(x)\,d\mu(x)+O_n(\rho^2).          \label{eq:local2}
+\end{equation}
+For small $\rho$ expand $(n+2)\log(1-\rho)-\log\det(I-3\int_{Q\setminus H}xx^\top\,d\mu)$. The removed matrix has operator norm at most $3n\rho$. For larger $\rho$ use boundedness of $|G|$ in fixed dimension by ellipsoid normalization. This also shows $|G(H)|=O_n(\rho)$.
+
+Take independent $x,y$ with law $\mu$ and put
+\[
+ s=(x+y)/2,\quad r_i=1-|s_i|,\quad
+ z_i=(x_i-y_i)/(2r_i),\qquad q(s)=\prod_i r_i .
+\]
+The density of $s$ is $q$ on $Q$ with respect to Lebesgue measure, and $z$ given $s$ is uniform in $Q$. Equivalently $x=s+r z$ and $y=s-r z$ with componentwise products. Since the conditional density of $x$ on $s+D_sQ$ is $1/q(s)$ relative to $\mu$, the conditional missing mass
+\[
+       \rho_s=\Pr_\mu(x\in A\text{ or } y\in A\mid s)
+                         \le \min(1,2p/q(s))
+\]
+is the volume fraction lost by $D_sK$ inside $D_sQ$ since the latter is exactly the box of half-sides $r_i$. The law of $(X+Y)/2$ has density $q(s)(1-\rho_s)/(1-p)^2$. The uniform bound
+\begin{equation}
+ \int_Q q(s)\rho_s^2\,ds\le C_n p^2(1+\log^n(1/p))                     \label{eq:local3}
+\end{equation}
+follows by splitting at $\min r_i=p$. Where one $r_i<p$ the integral of $q$ is at most $np^2$. Elsewhere use $4p^2/q(s)$ and integrate the product.
+
+Apply \eqref{eq:local2} on each rescaled intersection. Ignore zero-volume fibers, assigning $G$ zero there, since \eqref{eq:local2} with bounded error then still applies for $\rho_s=1$. The additional $1-\rho_s$ factor changes the first term by $O_n(\rho_s^2)$ and the prefactor $(1-p)^{-2}$ costs $O_n(p^2)$ after integration since $\int q\rho_s\le2p$. The joint loss $x,y\in A$ has probability $p^2$, so the union indicator in the first term may be replaced by the sum of the two indicators with error $O_n(p^2)$. The two terms agree by evenness of $D$. The first-order contribution to $\mathcal D(K)$ is therefore
+$2\int_A (D(x)-\E_y D(z))\,d\mu(x)$ with $y$ unrestricted in $Q$.
+Separating the coordinates gives
+\begin{equation}
+ \mathcal D(K)=2\int_A\sum_i W(x_i)\,d\mu(x)
+            +O_n\big(p^2(1+\log^n(1/p))\big),                          \label{eq:local4}
+\end{equation}
+where for one scalar uniform $y$ on $[-1,1]$,
+\[
+ W(x)=3\left(x^2-\E_y\left(\frac{x-y}{2-|x+y|}\right)^2\right).
+\]
+In particular the constants $n+2$ cancel. The remainder in \eqref{eq:local4} is $o_n(p^{3/2})$, uniformly in the location and shape of $A$.
+
+\subsection*{The scalar coefficient}
+
+Splitting at $y=-x$ and integrating gives
+\[
+ W(x)=9(x^2-1)+6\left((1-x)\log\frac2{1-x}+
+                               (1+x)\log\frac2{1+x}\right).
+\]
+Indeed with $a=1-x$, the contribution to the second moment for $y\ge-x$ is $\int_{a/2}^1(1-a/r)^2\,dr$ and for the other half replace $a$ by $1+x$. The function $W$ is even, bounded and has zero integral since $z$ is uniform. It vanishes at one and
+\[
+  W(1-t)=6t\log(1/t)+O(t),\qquad
+  W'(x)=18x-6\log((1+x)/(1-x)).
+\]
+Thus $W'$ is bounded above on $[0,1)$, and it changes sign exactly once there in the open interval, from positive to negative, since $\operatorname{arctanh}(x)/x$ increases strictly from one to infinity. As $W(0)<0$ and $W$ is positive just before one, it also has one interior zero on the positive half. Consequently
+\begin{equation}
+ T(x)=-\int_0^x W(t)\,dt
+    \ge c x(1-x)^2\log\frac{e}{1-x}\quad (0\le x\le1).                  \label{eq:local5}
+\end{equation}
+Indeed $T$ is positive in the interior and the endpoint ratios tend to $-W(0)>0$ and $3$. Use continuity at the endpoints and extend $T$ oddly.
+
+\subsection*{From the normal coordinate to the entire face}
+
+Write $L(t)=\log(e/t)$ for $0<t\le1$, with powers times $L$ extended continuously at zero. Choose one of the $2n$ facets of $Q$ with equal probability and let $\theta$ be a uniform point on it. Write its $d=n-1$ free coordinates as $z$. Put
+\[
+ f(z)=\|\theta\|_K-1,\qquad \delta(z)=1-\max_j|z_j|.
+\]
+On each face $f$ is nonnegative convex Lipschitz, vanishes at its center by the contacts, and tends uniformly to zero with $p$. Denote the combined face expectation by $\E$. By radial integration $p=\E[1-(1+f)^{-n}]$, so $p\asymp_n \E f$. The integral in \eqref{eq:local4} without the factor two is
+\[
+ n \E\int_{1/(1+f)}^1 r^{n-1}
+                 \left(W(r)+\sum_{j=1}^d W(rz_j)\right)\,dr.
+\]
+The first term inside the integral gives at least $c_n f^2 L(f)$ after integration by the expansion of $W$ at one. Each tangential term gives at least $fW(z_j)-O_n(f^2)$, since $W(rz_j)\ge W(z_j)-C(1-r)$ by the \emph{upper} derivative bound and evenness. Since $L(f)$ tends uniformly to infinity wherever $f>0$, the normal term absorbs all these errors for small $p$. Thus the missing-set integral is bounded below by
+\begin{equation}
+               c_n \E[f^2 L(f)] + n \E\left[f\sum_j W(z_j)\right].        \label{eq:local6}
+\end{equation}
+
+For the last term we claim on each face
+\begin{equation}
+      \E_z f(z)\sum_j W(z_j)\ge c_d \E_z f(z)\delta(z)L(\delta(z)).        \label{eq:local7}
+\end{equation}
+Replace $f$ by its average over coordinate signs. Both integrals are invariant, and the new convex function is nondecreasing along each positive coordinate on the positive orthant. It is still zero at the center. By integration by parts, $T(\pm1)=0$ and \eqref{eq:local5}, the left side of \eqref{eq:local7} is at least
+\[
+    c \E_z \delta^2 L(\delta)\, z\cdot\nabla f(z),
+\]
+using monotonicity of $t^2 L(t)$. Integrate this in the radial coordinate $r=\max_j |z_j|$ on the face cube. Along each ray write $h(r)=f(r\omega)$, a nondecreasing convex function vanishing at zero. It suffices to prove
+\[
+ \int_0^1 r^{d-1} h(r)(1-r)L(1-r)\,dr
+     \le C_d\int_0^1 r^d h'(r)(1-r)^2 L(1-r)\,dr .
+\]
+Below $1/2$ use $rh'\ge h$. Above $1/2$ write $h(r)=h(1/2)+\int_{1/2}^r h'(s)\,ds$. The constant term is controlled by the right integral on $[1/4,1/2]$ since $h(1/4)\le h(1/2)/2$. For the other term interchange the integrals and use
+$\int_s^1(1-r)L(1-r)\,dr\le (1-s)^2L(1-s)$. This proves \eqref{eq:local7}.
+
+\subsection*{Uniform gain and order}
+
+Let $m=\E f$ and $t=\sqrt m$. If at least half the mass of $f$ is on $\delta\ge t$, \eqref{eq:local7} gives a lower bound $c_n mtL(t)$ in \eqref{eq:local6}. Otherwise the mass on $\delta<t$ is at least $m/2$ and this region has probability at most $dt$. The increasing convex function $u^2 L(u)$ near zero and Jensen, padding the region by zeros to mass $dt$ if needed, give
+\[
+              \E[f^2 L(f)]\ge dt\,(m/(2dt))^2L(m/(2dt)).
+\]
+Both alternatives give \eqref{eq:local1} by \eqref{eq:local4}, since $m\asymp_n p$. The bound for thin intersections was included in \eqref{eq:local3}.
+
+\subsection*{Sharpness}
+For sharpness take $K=Q\cap\{|x_1+x_2|\le 2-a\}$ with $0<a<1$. The polar is the convex hull of $\pm e_i$ and $\pm(e_1+e_2)/(2-a)$. By multilinearity a maximal row determinant is attained at extreme points. Its magnitude is at most one since at most one row can come from the extra opposite pair in a nonsingular choice. Thus $Q$ is a minimum circumscribed parallelepiped and $p=a^2/4$. The coordinates beyond the first two contribute zero to the integral in \eqref{eq:local4}. The first two contribute at most $O(pa\log(1/a))$, giving matching order. More precisely each of the four corner-coordinate contributions before the factor two is
+\[
+ \frac14\int_0^a (a-u) W(1-u)\,du
+           =\frac14 a^3\log(1/a)+O(a^3).
+\]
+Therefore $\mathcal D(K)=2a^3\log(1/a)+O_n(a^3)$ and
+$\mathcal D(K)/(p^{3/2}\log(1/p))\to8$. Since $G(K)=2p+O_n(pa)$ by \eqref{eq:local2}, the ratio of the expected intersection deficit to $G$ approaches two from below.
+
+\section{Repeated intersections and the equality case}\label{sec:rigidity}
+
+Call the result of any finite sequence of operations
+$L\mapsto D_sL$, with $s$ in the interior of the current body $L$,
+a descendant of the starting body. We allow the empty sequence.
+All bodies in this section are origin-symmetric, with nonempty
+interior in $\R^n$. Closures and limits of bodies use Hausdorff
+distance.
+
+\begin{theorem}\label{thm:rigidity}
+In a fixed dimension $n\ge2$, the following are equivalent.
+\begin{enumerate}
+\item Every body $K$ satisfies $G(K)\ge0$ with equality precisely
+for parallelepipeds.
+\item Every global minimizer $K$ of $G$ satisfies $\mathcal D(K)\ge0$.
+\end{enumerate}
+\end{theorem}
+
+Minimizers exist by compactness after normalization, as detailed
+in the proof. The second condition only concerns minimizers. In particular
+one does not need any strictness in that condition. We first
+describe a path of bodies that will be used to prove this.
+
+\begin{lemma}\label{lem:erosionpath}
+For any $K$ there is a continuous path $(K_t)_{0\le t\le1}$
+from $K$ to a parallelepiped, contained in the closure of the
+positive dilates of its descendants.
+\end{lemma}
+\begin{proof}
+For a compact symmetric convex set $Z$ write
+\[
+              K\ominus Z=\{y:y+Z\subseteq K\}.
+\]
+By convexity $D_s K=K\ominus[-s,s]$. Since
+$(K\ominus Z)\ominus W=K\ominus(Z+W)$, if $Z$ is a sum of
+centered segments contained as a sum in the interior of $K$,
+then $K\ominus Z$ is a descendant. Indeed $Z$ enlarged by a
+small ball still lies in $K$, so at each step the next segment
+lies in the interior of the current body.
+
+Writing $h_K$ for the support function, we have
+\[
+ K\ominus Z=\{y:\langle u,y\rangle\le h_K(u)-h_Z(u)
+                                  \text{ for all unit }u\}.
+\]
+If $Z\subset\operatorname{int}K$ the right side of each constraint
+is bounded below by a common positive constant. The operation
+is continuous in both inputs there, since a small uniform change
+of the support functions puts the new intersection between
+arbitrarily close dilates of the old one. Thus $K\ominus Z$ is
+in the closure of the descendants for any centered zonoid $Z$
+in the interior of $K$. Here a centered zonoid is a Hausdorff
+limit of finite sums of centered segments.
+
+\paragraph{Selecting the contacts.}
+By linear equivariance we may arrange that a largest volume
+centered ellipsoid in $K$ is the Euclidean unit ball. Such an
+ellipsoid exists by maximizing the determinant over positive
+semidefinite maps taking the ball into $K$, a compact set with
+positive maximum determinant. The contact directions
+$\{u:|u|=1,\ h_K(u)=1\}$ span the space. Otherwise contract the
+ball by a factor $1-\delta$ on their span and expand by
+$1+C\delta$ on the orthogonal complement. For fixed $C$ large
+enough the determinant increases for small $\delta>0$.
+The first variation of support is $-1$ at the contacts, hence
+uniformly negative on a neighborhood of them. Off this
+neighborhood there is uniform slack. This contradicts maximality.
+
+Choose $n$ linearly independent contact directions $v_1,\ldots,v_n$.
+For sufficiently small $\epsilon>0$ there is a centered zonoid
+$Z$ with support
+\begin{equation}\label{eq:contactzonoid}
+ h_Z(u)=1-\epsilon\prod_{i=1}^n(1-\langle u,v_i\rangle^2),
+                       \qquad |u|=1 .
+\end{equation}
+Here is a direct verification. For a standard Gaussian vector $W$,
+unit vectors $u,v$ and the probabilists' Hermite polynomial $H_{2j}$,
+\[
+ \E\big[|u\cdot W|H_{2j}(v\cdot W)\big]
+   =(u\cdot v)^{2j}\E\big[|N|H_{2j}(N)\big],\qquad N\sim N(0,1).
+\]
+Indeed condition $\exp(t\,v\cdot W-t^2/2)$ on $u\cdot W$ and
+compare coefficients of $t^{2j}$. The last expectation is nonzero.
+For $j\ge1$ it equals $2\varphi^{(2j-2)}(0)$ by integration
+by parts, with $\varphi$ the standard Gaussian density.
+Writing $W$ in polar coordinates and integrating out its radius
+therefore represents $(u\cdot v)^{2j}$ in the form
+\[
+                 \int |u\cdot w| f(w)\,d\sigma(w)
+\]
+for a bounded continuous signed density $f$ on the unit sphere
+with its uniform probability $\sigma$. Such powers span the even
+polynomials by polarization. The constant one has a representation
+with positive constant density. Thus for small $\epsilon$ the
+function in \eqref{eq:contactzonoid} has a representation with
+nonnegative density. Approximating the integral uniformly in $u$
+by finite positive sums of segment supports proves the assertion.
+
+\paragraph{Approaching a parallelepiped.}
+We have $Z\subseteq K$, with $h_Z=h_K$ precisely at the $2n$
+directions $\pm v_i$. For $0\le t<1$ set
+\[
+ K_t=\frac{K\ominus tZ}{1-t},\qquad
+ K_1=\{y:|\langle y,v_i\rangle|\le1,\ 1\le i\le n\}.
+\]
+The constraints on $K_t$ have right sides
+$h_Z(u)+(h_K(u)-h_Z(u))/(1-t)$, giving
+$K\subseteq K_t\subseteq K_1$. Every smaller concentric dilate
+of $K_1$ lies in $K_t$ for $t$ sufficiently close to one.
+Indeed near the contact directions the term $h_Z(u)$ alone
+suffices, and on the complement the difference $h_K-h_Z$ has
+a positive minimum. This proves continuity at one. For $t<1$
+we have $tZ\subset\operatorname{int}K$, so the earlier approximation
+and continuity argument completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+The minimum exists. Indeed normalize a minimum-volume circumscribed
+parallelepiped to $[-1,1]^n$ by an invertible linear map. Its rows
+maximize absolute determinant among $n$ points of the polar of the
+original body. Such rows exist by compactness, and replacing one
+row at a time shows that each $e_i$ belongs to the normalized body.
+Thus the normalized bodies lie between fixed balls of positive
+radii, a compact family by the compactness theorem for convex bodies.
+Volume and covariance are continuous there, so $G$ is bounded in
+fixed dimension and attains its minimum by linear invariance.
+
+For a parallelepiped every interior intersection $D_sK$ is again
+a parallelepiped, as is seen in cube coordinates. Hence the first
+assertion implies the second. Conversely, suppose the second holds
+and $K$ minimizes $G$. Then
+\[
+                 G(K)\le \E G(D_sK)\le 2G(K)
+\]
+for $s=(X+Y)/2$. Since the cube has value zero the minimum is zero,
+and the inequalities are equalities. The midpoint has positive density
+throughout the interior of $K$, since its density there is
+$2^n|D_sK|/|K|^2$. By continuity in $s$, every such intersection
+also minimizes $G$. Iterating shows that every descendant is a
+minimizer.
+
+The whole path of Lemma~\ref{lem:erosionpath} therefore consists of
+minimizers, and $\mathcal D$ vanishes on it by the same argument.
+Parallelepipeds form a closed family among full-dimensional
+symmetric bodies, by compactness of the bounded lists of generators
+along a convergent sequence. If $K$ were not one, there would be
+a first $t_0>0$ at which $K_{t_0}$ is a parallelepiped. Just below
+$t_0$ the fraction lost in a minimum circumscribed parallelepiped
+is positive and tends to zero. Indeed a dilate of $K_{t_0}$ with
+factor tending to one encloses $K_t$, and the volumes converge.
+The strict local estimate of Theorem~\ref{thm:local} gives
+$\mathcal D(K_t)>0$ there, a contradiction.
+\end{proof}
+
+\section{A dual formulation of the comparison}\label{sec:dual}
+
+In this section put $K$ in isotropic position, so that $\Cov X=I$.
+For $S=(X+Y)/\sqrt2$ and $D=(X-Y)/\sqrt2$ put
+$P(s')=\Cov(D\mid S=s')$. For almost every $s'$ under the law of $S$,
+the conditional law of $D$ is uniform on $\sqrt2 D_{s'/\sqrt2}K$. Writing $h$ for differential entropy, we have
+\begin{equation}\label{eq:dualgoal}
+       \mathcal D(K)=2h(S)-n\log12+\E\log\det P(S).
+\end{equation}
+Indeed the orthogonal change of coordinates preserves the joint
+entropy and each conditional entropy is the logarithm of the
+corresponding volume. The terms are finite. The density of $S$
+is continuous and compactly supported by convolution, and $G$ on
+symmetric bodies is bounded in fixed dimension by ellipsoid
+normalization. We give an exact variational formula for the right
+side. This does not resolve its sign.
+
+\subsection*{A formula for a general density}
+
+Here $p$ will denote a density, independently of the volume loss
+in Section~\ref{sec:local}. For the moment let $S$ have any continuous compactly supported
+probability density $p$ on $\R^n$, with differential entropy
+$h(S)=-\int_{\R^n} p(x)\log p(x)\,dx$ (taking $0\log 0=0$). Let $R$ be a closed box parallel
+to the coordinate axes with the support in its interior. Use
+integrable $n\times n$ lower triangular matrix fields $H$ on $R$, extended by
+zero outside. Require the diagonal to be nonnegative Lebesgue-almost
+everywhere on $R$ and strictly positive $p(x)\,dx$-almost everywhere. Assume the negative column divergences are
+finite signed measures. For each $1\le i\le n$, decompose them relative to $p(x)\,dx$ as
+\[
+   -\sum_{j\ge i}\partial_j H_{ji}=g_i p\,dx+\sigma_i,
+                      \qquad \sigma_i\perp p\,dx .
+\]
+Here derivatives are distributional, so the measures include any
+boundary terms. With $S'$ an independent copy of $S$ set
+\[
+    c_i=\sqrt3\left(\tfrac12\E|g_i(S)-g_i(S')|
+                      +\|\sigma_i\|_{\mathrm{TV}}\right),\qquad
+                 A(x)=H(x)/p(x)\quad(p(x)>0),
+\]
+where the norm is the total mass of the variation measure.
+
+\begin{theorem}\label{thm:dual}
+Each $c_i$ is positive and
+\begin{equation}\label{eq:dual}
+ h(S)-n\log\sqrt{12}=
+             \sup_H\left(\E\log\det A(S)-\sum_{i=1}^n\log c_i\right).
+\end{equation}
+\end{theorem}
+
+The positive part of each $\log A_{ii}(S)$ is integrable since
+$H_{ii}$ is integrable. An individual objective may equal $-\infty$.
+Independent positive rescalings of columns
+do not affect the expression. Thus one may restrict to $c_i=1$.
+
+\begin{proof}
+Use the classical Rosenblatt transformation to transport $p$ to the uniform law on $Q_*=[-\sqrt3,\sqrt3]^n$
+by successive conditional distribution functions. Specifically
+$T_i(x)$ is $\sqrt{12}$ times the conditional distribution function
+of coordinate $i$ at $x_i$ given the preceding coordinates, minus
+$\sqrt3$. These conditional laws have densities, so each resulting
+coordinate is uniform given its predecessors. On $\{p>0\}$,
+\[
+        \partial_iT_i=\sqrt{12}\,p_{\le i}/p_{<i},\qquad
+        \prod_i\partial_iT_i=12^{n/2}p ,
+\]
+where the subscripts denote marginals on initial coordinates and
+$p_{<1}=1$.
+
+Approximate $p$ uniformly on $R$ by smooth probability densities
+$q$ on $R$ strictly positive up to the boundary and satisfying
+$q\ge(1-o(1))p$. Smooth by convolution, add a positive constant
+larger than the uniform error and tending to zero, and normalize
+on $R$. For these densities the analogous map $T^q$ has lower
+triangular derivative with positive diagonal, and $|T_i^q|\le\sqrt3$.
+Both $T_i^q$ and $\partial_i T_i^q$ converge to their respective
+counterparts for $p$ on $\{p>0\}$ by uniform convergence of the
+marginals. For integration by parts, the formulas for $T_i^q$ extend
+smoothly to a neighborhood of $R$, and we may then cut off outside
+a slightly larger box.
+
+Since $T_i^q$ uses no later coordinate, the only contribution
+to its pairing with the divergence of column $i$ comes from the
+diagonal. By Fatou, integration by parts and bounded convergence,
+\begin{align*}
+ \E[A_{ii}(S)\partial_i T_i(S)]
+ &\le\liminf_q\int_R H_{ii}\partial_i T_i^q\\
+ &\le\E[g_i(S)T_i(S)]+\sqrt3\|\sigma_i\|_{\mathrm{TV}}\le c_i .
+\end{align*}
+For the last step, uniformity gives
+\[
+ T_i(S)=\sqrt3\,\E[\operatorname{sign}(T_i(S)-T_i(S'))\mid S].
+\]
+Multiply by $g_i(S)$, interchange the two copies and average the two
+expressions. Taking absolute values gives the factor $1/2$.
+The left side of the preceding estimate is positive, proving
+$c_i>0$. Taking logarithms by Jensen and summing proves that the
+supremum in \eqref{eq:dual} is at most its left side.
+
+For the opposite inequality take $H=q(DT^q)^{-1}$ on $R$.
+For a smooth compactly supported test function $\psi$,
+\[
+   \int_R H_{\cdot i}\cdot\nabla\psi
+     =12^{-n/2}\int_{Q_*}
+               \partial_i\big(\psi\circ(T^q)^{-1}\big)(y)\,dy .
+\]
+Indeed the inverse is obtained by successively inverting the
+strictly increasing conditional distribution functions and the
+chain rule applies. This is a diffeomorphism on interiors with
+continuous inverse up to the boundary, and
+$\det DT^q=12^{n/2}q$. Thus the negative divergence of column $i$
+is a difference of two positive boundary measures each of mass
+$1/(2\sqrt3)$. They are mutually singular since the two opposite
+faces of $Q_*$ have disjoint preimages. They are carried outside
+the support of $p$. Hence $c_i=1$. Directly from the determinant,
+\[
+  \E\log\det A(S)=h(S)-n\log\sqrt{12}
+                     -(n-1)\int_R p\log(p/q).
+\]
+The integral tends to zero by nonnegativity of relative entropy
+and $q\ge(1-o(1))p$. This proves \eqref{eq:dual}.
+\end{proof}
+
+\subsection*{Application to the intersections}
+
+Return to $p$ the density of the normalized sum. Equations
+\eqref{eq:dualgoal} and \eqref{eq:dual} give
+\begin{equation}\label{eq:dualapp}
+ \tfrac12\mathcal D(K)
+    =\sup_{H:\,c_i=1\ \forall i}
+      \E\log\left(\det A(S)\sqrt{\det P(S)}\right).
+\end{equation}
+For example, a sufficient condition for the desired sign would
+be an admissible field with $c_i\le1$ and with the diagonal of
+$A$ equal to the reciprocals of the diagonal entries of a lower
+triangular Cholesky factor of $P$ in some orthonormal frame.
+
+This choice works at an isotropic cube. Put $a=\sqrt6$ and
+$w_i=a-|x_i|$ on $[-a,a]^n$. There $p(x)=\prod_i(w_i/a^2)$
+and $P(x)$ is diagonal with entries $w_i^2/3$. Use a diagonal
+field with $H_{ii}=\sqrt3\,p/w_i$ inside this box, zero outside.
+The entry is constant along its own coordinate inside the box.
+The two opposite boundary measures have total variation together
+$2\sqrt3/a^2=1/\sqrt3$. Thus $c_i=1$ and this field attains
+the value zero in \eqref{eq:dualapp}.
+
+The conditional covariance $P$ itself need not be a Stein kernel
+for $S$. To see the extra term, put $S_t=X\cos t+Y\sin t$ and
+$D_t=-X\sin t+Y\cos t$. For any smooth compactly supported vector
+field $\psi$, differentiation gives
+\[
+  \E\tr(P(S)D\psi(S))-\E[S\cdot\psi(S)]
+    =\left.\frac{d}{dt}\E[D_t\cdot\psi(S_t)]\right|_{t=\pi/4}.
+\]
+Here $D\psi$ denotes the derivative matrix. The expectation on the
+right vanishes at the midpoint by exchange symmetry but its
+derivative can be nonzero. In the cube example the negative
+divergence of column $i$ of $pP$, divided by $p$, equals
+$\operatorname{sign}(x_i)(a-|x_i|)$ in the interior almost
+everywhere, whereas the Stein identity would require $x_i$.
+
+
+\section{Dimension-free notation and face estimate}\label{sec:weights}
+
+Use the cube $Q=[-1,1]^n$ with uniform probability $\mu$.
+Let $K\subseteq Q$ be an origin-symmetric convex body with
+nonempty interior. Write
+\[
+ A=Q\setminus K,\quad p=\mu(A),\quad d=1-p,\qquad
+ L(t)=\log(\mathrm e/t)\quad(0<t\le1).
+\]
+Products of a positive power of $t$ with a fixed power of $L(t)$
+are set to zero at zero. For a symmetric convex body $H$ write
+\[
+ C_H=3\Cov(U_H),\quad
+ G(H)=2\log |H|-n\log12-\log\det\Cov(U_H),\quad
+ \Delta(C)=\tr(C-I)-\log\det C.
+\]
+Here $U_H$ is the uniform law, $|H|$ denotes volume and $C$ in
+$\Delta$ is positive definite. For independent $X,Y$ of law $U_K$ put
+\[
+ D_s K=(K-s)\cap(K+s),\qquad
+ \mathcal D(K)=2G(K)-\E G(D_{(X+Y)/2}K).
+\]
+The intersection is full-dimensional almost surely. The deficit
+$G$ is bounded in each fixed dimension by ellipsoid normalization.
+
+Use lower case $x,y$ for two independent points of law $\mu$.
+For $s=(x+y)/2$ let $r_i=1-|s_i|$. The law $\pi$ of $s$ has Lebesgue density
+$\prod_i r_i$ on $Q$ and, conditionally on $s$,
+$z_i=(x_i-y_i)/(2r_i)$ are independent uniforms on $[-1,1]$.
+These assertions follow by changing variables separately in each
+coordinate. Let $H_s$ be the set of $z\in Q$ with
+$s\pm(r_i z_i)_i\in K$. For $s$ in the interior of $Q$, which holds $\pi$-almost surely,
+$H_s$ is the image of $D_s K$ by
+coordinate rescaling, and $\rho_s=1-\mu(H_s)$ is the conditional
+probability that at least one endpoint is in $A$. In particular
+the actual midpoint law for $K$ has density $(1-\rho_s)/d^2$
+relative to $\pi$.
+
+We recall the weight $W$ from Section~\ref{sec:local} and fix the notation used throughout Sections~\ref{sec:sparse}--\ref{sec:twostep} (writing $J$ for the primitive of $-W$, reserving $T$ for the midpoint operator in Section~\ref{sec:expansion}). For $-1\le t\le1$,
+\begin{align*}
+ W(t)&=3\left(t^2-\E_u\left(\frac{t-u}{2-|t+u|}\right)^2\right)\\
+     &=9(t^2-1)+6\left((1-t)\log\frac2{1-t}
+                         +(1+t)\log\frac2{1+t}\right),
+\end{align*}
+where $u$ is uniform on $[-1,1]$. Split the integral at $-t$,
+using continuous limits in the logarithmic terms at the endpoints.
+Values of ratios on null events are immaterial. Define
+\[
+             M=\int_A\sum_i W(x_i)\,d\mu(x),\qquad
+             J(t)=-\int_0^t W(v)\,dv.
+\]
+The function $W$ is bounded and even with zero mean since $x_i$
+and $z_i$ have the same law. Near one,
+$W(1-t)=6t\log(1/t)+O(t)$. Its derivative
+$18t-12\operatorname{arctanh}t$ on $[0,1)$ is bounded above.
+It changes sign once in the open interval from positive to negative
+because $\operatorname{arctanh}(t)/t$ increases from one to infinity.
+As $W(0)<0$, it follows that $W$ also has one zero in $(0,1)$,
+so $J$ is positive there. Its behavior at the endpoints gives
+\begin{equation}\label{eq:primitive}
+          J(t)\ge c\,t(1-t)^2L(1-t) \quad (0\le t\le1)
+\end{equation}
+with absolute $c>0$. Indeed the endpoint ratios are $-W(0)$ and 3.
+
+\begin{lemma}\label{lem:face}
+Let $z$ be uniform on $[-1,1]^h$, $h\ge1$, and
+$\delta=1-\max_j|z_j|$. If $f$ is convex, Lipschitz and nonnegative
+on this cube, with $f(0)=0$, then
+\[
+    \E f(z)\sum_j W(z_j)\ge c_h \E f(z)\delta L(\delta)
+\]
+for some $c_h>0$.
+\end{lemma}
+\begin{proof}
+Sign averaging preserves both integrals and gives a function
+nondecreasing in each absolute coordinate. By integration by
+parts, $J(\pm1)=0$ and \eqref{eq:primitive}, the left side
+is at least $c\,\E\delta^2L(\delta)\,z\cdot\nabla f(z)$.
+Here $t^2 L(t)$ is increasing. Along a ray write $g(r)=f(r\omega)$
+with $\max_j|\omega_j|=1$. Radial integration reduces the claim to
+\[
+ \int_0^1 r^{h-1}g(r)(1-r)L(1-r)\,dr
+       \le C_h\int_0^1 r^h g'(r)(1-r)^2L(1-r)\,dr .
+\]
+For $r\le1/2$ use $rg'(r)\ge g(r)$. For $r\ge1/2$ write
+$g(r)=g(1/2)+\int_{1/2}^r g'(u)\,du$. The right integral on
+$[1/4,1/2]$ controls $g(1/2)$ since $g(1/4)\le g(1/2)/2$.
+For the other term interchange integrals and use
+$\int_u^1(1-r)L(1-r)\,dr\le (1-u)^2L(1-u)$.
+\end{proof}
+
+\section{Sparse constraints on a cube}\label{sec:sparse}
+
+Let $\mu$ be uniform probability on $Q=[-1,1]^n$. Let
+$\mathcal H$ be a finite family of nonempty coordinate sets $e$,
+each of size at most $k$, with each coordinate in at most $b$
+sets. For each $e$ take an origin-symmetric convex body
+$K_e\subseteq[-1,1]^e$ containing each coordinate unit vector
+of that space. Write
+\[
+ K=\{x\in Q:x_e\in K_e\text{ for every }e\in\mathcal H\},
+ \qquad A_e=\{x\in Q:x_e\notin K_e\},\qquad p_e=\mu(A_e),
+\]
+where $x_e$ denotes restriction to $e$. Put $A=Q\setminus K$,
+$p=\mu(A)$, $d=1-p$ and $L(t)=\log(\mathrm e/t)$ for $0<t\le1$.
+Positive powers of $t$ times $L(t)$ are extended by zero at zero.
+
+\begin{theorem}\label{thm:sparse}
+For fixed positive integers $k,b$ there are constants
+$\epsilon,c>0$ such that if every $p_e\le\epsilon$, then
+\begin{equation}\label{eq:sparseboth}
+ G(K)\ge c\sum_e p_e,\qquad
+ \mathcal D(K)\ge c\sum_e p_e^{3/2}L(p_e).
+\end{equation}
+\end{theorem}
+
+In particular this proves the sharp cube bound for these bodies,
+with equality only if $K=Q$. The constants are independent of
+dimension and total retained volume. The constraints may overlap
+and need not be invariant under individual sign changes. When every $p_e=0$ both claims are immediate. We discard
+constraints with $p_e=0$, which also removes all singletons.
+In the proof all constants may depend on $k,b$ only and we
+decrease $\epsilon$ as necessary.
+
+\subsection*{Conditioning by adjacent constraints}
+
+For a subfamily $I$ let $K_I$ be the accepted set and
+$d_I=\mu(K_I)$. Two distinct constraints are neighbors if their
+coordinate sets intersect. Put $D=kb$, an upper bound on the
+number of neighbors of any constraint. For $e\notin I$ we have
+\begin{equation}\label{eq:sparselll}
+                    \Pr_\mu(A_e\mid K_I)\le2p_e .
+\end{equation}
+Indeed, remove from $I$ the neighbors of $e$ to get $F$.
+Then $K_F$ is independent of $A_e$. By induction on $|I|$,
+$d_I/d_F\ge(1-2\epsilon)^D\ge1/2$, by adding the removed
+constraints one at a time. This proves \eqref{eq:sparselll},
+with the empty family as base case.
+
+Consequently removing a bounded number of constraints changes
+$d$ by only a bounded factor. On any coordinate set $U$ the
+marginal under conditioning on $K_I$ differs from uniform in total
+variation distance (supremum over events) by at most
+\begin{equation}\label{eq:sparseTV}
+                    2\sum_{e\in I:\,e\cap U\ne\varnothing}p_e .
+\end{equation}
+Indeed first omit these constraints to restore independence on $U$.
+The probability that any of the omitted constraints fails is at
+most the displayed bound by \eqref{eq:sparselll}.
+
+\subsection*{Assigning the losses to faces}
+
+Write $U_i=\{i\}\cup\bigcup_{e\ni i}e$.
+All fixed-radius neighborhoods in the graph joining coordinates
+that occur together have bounded size. The following quantities
+are defined using independent uniform coordinates in $Q$.
+Say $e$ is active at $x$ if $x\in A_e$. Put
+\[
+ \begin{split}
+ F_l&=\{\text{some active }e\ni l,\quad
+                    |x_l|=\max_{j\in U_l}|x_j|\},\\
+ R_e&=\int_{A_e}\left(1-\max_{j\in e}|x_j|\right)d\mu(x),\qquad
+ E_0=\sum_e(p_e^2+R_e).
+ \end{split}
+\]
+Ignore ties, a null event. For any bounded mean-zero function
+$\psi$ on the uniform interval we have
+\begin{align}
+ \frac1d\int_A\sum_i\psi(x_i)\,d\mu
+    &=\sum_l\int_{F_l}\sum_{i\in U_l}\psi(x_i)\,d\mu
+                       +O(\|\psi\|_\infty E_0),\label{eq:sparseassign}\\
+                -\log d&\le\sum_l\mu(F_l)+O(E_0). \label{eq:sparsevolume}
+\end{align}
+
+To prove \eqref{eq:sparseassign}, for fixed $i$ call the family
+of constraints meeting $U_i$ local. Write $A^{(i)}$ for the union
+of their excluded sets, $V_i$ for the union of $U_i$ and their
+coordinate sets, and $\mathcal N_i$ for all constraints meeting
+$V_i$. Let $B$ denote the event of some active constraint through
+$i$, $C$ the event that all other local constraints are satisfied,
+and $R$ the event that all nonlocal constraints are satisfied.
+By centering and independence of $x_i$ from the pair of events
+$C,R$,
+\[
+ \frac1d\int_A\psi(x_i)\,d\mu=
+  \frac{\E_\mu[\psi(x_i)\mathbf 1_{B\cap C}\mid R]}
+       {\Pr_\mu(B^c\cap C\mid R)}.
+\]
+The denominator differs from one by at most $2\sum_{e\in\mathcal N_i}p_e$
+by \eqref{eq:sparselll}. Under $R$, the coordinates in $U_i$ are
+uniform and independent of the rest. The marginal on
+$V_i\setminus U_i$ differs from uniform by at most
+$2\sum_{e\in\mathcal N_i}p_e$ by \eqref{eq:sparseTV}. Since $B$
+depends only on $U_i$, replacing that marginal by uniform costs at
+most a constant times $\|\psi\|_\infty\Pr_\mu(B)\sum_{e\in\mathcal N_i}p_e$.
+The numerator with uniform inputs equals $\int_{A^{(i)}}\psi(x_i)d\mu$,
+and the total error is $O(\|\psi\|_\infty\sum_{e\in\mathcal N_i}p_e^2)$.
+
+Use just the local family to define the events $F_l$ and their
+neighborhoods for the moment. Except on an event of probability
+at most $C_1\sum_{e\in\mathcal N_i}R_e$, the indicator of $A^{(i)}$
+is the sum of these local indicators. Indeed exclude each event
+where $e$ is active and a coordinate outside $e$ used by the local
+family has absolute value above the maximum on $e$. For any one
+such coordinate the probability is exactly $R_e$ by independence.
+Outside the excluded event, if any constraint is active then every
+active constraint contains the same largest coordinate in absolute
+value among those used. That coordinate alone contributes to the sum.
+
+For $l\in U_i$ all constraints through $l$ are local, so the
+corresponding event is the actual $F_l$. For $l\notin U_i$ the
+local event cannot involve $i$ and contributes zero against
+$\psi(x_i)$. Summing in $i$ proves \eqref{eq:sparseassign}, since
+$i\in U_l$ precisely when $l\in U_i$ and every $e$ occurs in
+boundedly many $\mathcal N_i$.
+
+For \eqref{eq:sparsevolume}, order the constraints arbitrarily.
+Let $\xi_e$ be the conditional probability of $A_e$ given that
+all earlier constraints are satisfied. Then
+$-\log d=\sum_e \xi_e+O(\sum_e p_e^2)$ by \eqref{eq:sparselll}.
+Write $B_e$ for the event that $e$ is active but no earlier
+neighbor is active. We have
+\[
+ \sum_e \xi_e=\sum_e\mu(B_e)+O\left(\sum_e p_e^2\right).
+\]
+To verify this, condition first on the earlier nonneighbors.
+The coordinates in $e$ retain the uniform law independently of
+all others. By \eqref{eq:sparseTV} the marginal on the remaining
+coordinates of earlier neighbors changes by at most twice the
+sum of $p_f$ for $f$ at constraint graph distance at most two
+from $e$. The change in the probability of $B_e$ is therefore
+bounded by $2p_e$ times that sum. Conditioning also on success
+of the earlier neighbors divides this probability by a number
+between $1-2\sum_{f\sim e}p_f$ and one. Here $f\sim e$ denotes
+neighboring constraints. Bounded degree gives the claimed total error.
+
+At any point the sets $e$ for which $B_e$ holds are disjoint,
+so their largest coordinates $l$ in absolute value are distinct.
+Each contributes to $F_l$ unless a coordinate in $U_l\setminus e$
+has larger absolute value. The probability of such an exception
+for a given $e$ is at most $C_2 R_e$ by independence and bounded
+size of $\bigcup_{l\in e}U_l$. This proves \eqref{eq:sparsevolume}.
+
+\subsection*{Local geometry and the direct cube bound}
+
+Set $m_l=f_l=0$ for unused coordinates. For $l$ occurring in some constraint, form the body on $U_l$
+cut out by just the constraints through $l$, inside its coordinate
+cube. Denote it by $B_l$. Write $h=|U_l|$ in this calculation.
+Choose uniformly one of the two faces perpendicular to $l$,
+and a uniform point $\theta$ on it, with free coordinates $z$.
+Put
+\[
+            f_l(z)=\|\theta\|_{B_l}-1,\qquad m_l=\E f_l.
+\]
+The function on each face is convex, nonnegative, Lipschitz and
+zero at the center by the axis contacts. Here $\|\cdot\|_{B_l}$ is the gauge of $B_l$. All these functions tend
+uniformly to zero as $\epsilon$ decreases. Indeed each $K_e$
+contains $(1-2p_e^{1/|e|})[-1,1]^e$ by separation, since exclusion
+of a point of $(1-\delta)[-1,1]^e$ removes a corner box of side
+$\delta$. The dimensions $h$ are bounded.
+
+The event $F_l$ is the region missing from $B_l$ in the radial
+sectors of the two selected faces. An integral over it of a
+function of the local coordinates uses the radial measure
+$r^{h-1}\,dr$ from $1/(1+f_l)$ to one, averaged over $\theta$.
+Indeed these sectors together have mass $1/h$ in the local cube.
+In particular $\mu(F_l)\asymp m_l$. Split each $A_e$ by its largest
+absolute coordinate $l$. On each part the maximum $r$ is at least
+$1/2$ for small $\epsilon$. Given $x_e$, the remaining coordinates
+of $U_l$ all have absolute values below $r$ with probability
+$r^{|U_l|-|e|}\ge c_1>0$. In that event $F_l$ holds. Thus
+\begin{equation}\label{eq:sparsefacecost}
+ p_e\le C_3\sum_{l\in e}m_l,\qquad
+ R_e\le C_3\sum_{l\in e}\int_{F_l}(1-|x_l|)\,d\mu
+          \le C_4\sum_{l\in e}\E f_l^2 .
+\end{equation}
+
+For $\psi(t)=3t^2-1$, radial integration gives
+\[
+ \int_{F_l}\left(\sum_{i\in U_l}\psi(x_i)-2\right)d\mu
+    =\E\Big[f_l(z)\sum_{j=1}^{h-1}(3z_j^2-1)\Big]+O(\E f_l^2).
+\]
+Indeed the term from coordinate $l$ at $\theta$ cancels the
+constant two and the other terms have bounded radial derivatives.
+We claim the main term is at least $2m_l/(h+2)$. To see this on
+each face let $f$ be the average of $f_l$ over coordinate sign
+changes in $z$. This preserves both integrals and gives a function
+increasing in each absolute coordinate. Put $u=\max_j |z_j|$.
+Integration by parts on coordinate lines and then radially gives
+\begin{align*}
+ \E_z f\sum_j(3z_j^2-1)
+    &=\E_z\sum_j z_j(1-z_j^2)\partial_j f
+      \ge \E_z(1-u^2)z\cdot\nabla f\\
+    &=\E_z\big((h+1)u^2-(h-1)\big)f .
+\end{align*}
+Along each ray $f(u\omega)/u$ is nondecreasing by convexity
+and $f(0)=0$. By positive covariance with $u^2$ under the density
+proportional to $u^{h-1}$ we have
+$\E_z u^2 f\ge h\E_z f/(h+2)$, proving the claim.
+
+For any origin-symmetric body $H\subseteq Q$ put
+$C_H=3\Cov U_H$ and
+$\Delta(C)=\tr(C-I)-\log\det C\ge0$. Then
+\begin{equation}\label{eq:sparseid}
+           G(H)=2\log\mu(H)-\tr(C_H-I)+\Delta(C_H).
+\end{equation}
+Since $-\tr(C_K-I)=d^{-1}\int_A\sum_i\psi(x_i)\,d\mu$,
+\eqref{eq:sparseassign} and \eqref{eq:sparsevolume} give
+\[
+                        G(K)\ge c_2\sum_l m_l-O\left(E_0+\sum_l\E f_l^2\right).
+\]
+By \eqref{eq:sparsefacecost}, bounded incidence and uniform
+smallness of $f_l$ and $p_e$, the error is absorbed by half the
+main term for sufficiently small $\epsilon$. This proves the first
+inequality of \eqref{eq:sparseboth}.
+
+For the other inequality we need the corresponding estimate
+with $W$ in place of $\psi$ and without subtracting two. We have
+\begin{equation}\label{eq:sparseW}
+ \int_{F_l}\sum_{i\in U_l}W(x_i)\,d\mu
+   \ge c_3\left(\E[f_l^2 L(f_l)]+m_l^{3/2} L(m_l)\right).
+\end{equation}
+Indeed the term $W(r)$ from the normal coordinate integrates to
+at least $c_4\E[f_l^2L(f_l)]$ by the expansion at one. Each
+tangential term integrates to at least
+$\E[f_l W(z_j)]-O(\E f_l^2)$ by evenness and the upper derivative
+bound on $W$. Part of the normal term absorbs these errors, leaving a fixed
+positive fraction of $c_4\E[f_l^2L(f_l)]$. Split this remaining normal
+contribution into two fixed positive fractions: keep one fraction as the
+first term of \eqref{eq:sparseW} for later absorption of the $R_e$ errors,
+and use the other fraction below. By
+Lemma~\ref{lem:face} the sum of the remaining tangential terms
+is at least $c_5\E[f_l\delta L(\delta)]$ with $\delta=1-u$.
+If half the mass of $f_l$ lies where $\delta\ge\sqrt{m_l}$,
+this gives the second term of \eqref{eq:sparseW}. Otherwise
+the region $\delta<\sqrt{m_l}$ carries at least half the mass
+and has probability at most $(h-1)\sqrt{m_l}$. By Jensen for
+the increasing convex function $t^2 L(t)$ near zero, padding
+the region by zeros to that last probability if necessary,
+\[
+ \E[f_l^2 L(f_l)]\ge
+  (h-1)\sqrt{m_l}\left(\frac{\sqrt{m_l}}{2(h-1)}\right)^2
+                        L\left(\frac{\sqrt{m_l}}{2(h-1)}\right).
+\]
+Thus the allocated fraction of the normal term supplies the second term of
+\eqref{eq:sparseW} in this case while the kept fraction remains intact. The case
+$m_l=0$ is immediate.
+
+By \eqref{eq:sparsefacecost} the sum of the $R_e$ errors in
+\eqref{eq:sparseassign} is absorbed by part of the first term of
+\eqref{eq:sparseW}, since $L(f_l)$ is uniformly large wherever
+$f_l>0$. Also for each $e$ some $l\in e$ satisfies $m_l\ge c_6 p_e$,
+and each $l$ is selected at most $b$ times. Using monotonicity
+near zero and absorbing $\sum_e p_e^2$, we conclude
+\begin{equation}\label{eq:sparsefirst}
+             \frac1d\int_A\sum_i W(x_i)\,d\mu
+                   \ge c_7\sum_e p_e^{3/2}L(p_e).
+\end{equation}
+
+\subsection*{Conditional acceptance at a midpoint}
+
+It remains to justify use of the leading integral for $\mathcal D$
+even when $d$ is very small. For the two independent cube points
+$x,y$ with midpoint $s$ of law $\pi$, write
+\[
+ m_I(s)=\Pr(x,y\in K_I\mid s),\qquad d\pi_I=m_I\,d\pi/d_I^2,\qquad
+ u_e(s)=1-m_{\{e\}}(s).
+\]
+Fix $\alpha=7/4$. We have $\E_\pi u_e^\alpha\le C_5 p_e^\alpha$.
+Indeed, the conditional endpoint density on coordinates $e$
+relative to uniform is bounded by $1/\prod_{i\in e}r_i$. Thus
+$u_e\le2p_e/\prod_{i\in e}r_i$, and under $\pi$ every factor
+$r_i^{-\alpha}$ has finite expectation since $\alpha<2$.
+Define
+\[
+ V_e=\max_{I\subseteq\mathcal H\setminus\{e\}}
+  \E_{\pi_I}\left(1-\frac{m_{I\cup\{e\}}}{m_I}\right)^\alpha .
+\]
+Values on null denominators are immaterial under $\pi_I$. We claim
+\begin{equation}\label{eq:sparseV}
+                  \sum_e V_e\le C_6\sum_e p_e^\alpha .
+\end{equation}
+
+For $F\subseteq I$ with $|I\setminus F|\le D$ we have
+\begin{equation}\label{eq:sparsetelescope}
+ \E_{\pi_F}(1-m_I/m_F)^\alpha
+                       \le D^{\alpha-1}\sum_{f\in I\setminus F}V_f .
+\end{equation}
+Indeed telescope by adding one constraint at a time. A summand
+has the form
+$(m_J/m_F)(1-m_{J\cup\{f\}}/m_J)$ with $F\subseteq J\subset I$.
+Set the product to zero when $m_J=0$. In its $\alpha$-th power
+bound $(m_J/m_F)^\alpha$ by $m_J/m_F$, changing the measure to
+$\pi_J$ multiplied by $d_J^2/d_F^2\le1$. The claim follows by the
+power mean inequality.
+
+Now take $e\notin I$ and remove all its neighbors from $I$ to get
+$F$. Write $a=m_I/m_F$ on the support of $\pi_F$. By conditional
+independence given $s$, imposing $e$ on $F$ loses exactly
+$u_e m_F$. Thus imposing it on $I$ loses at most this much, so
+the loss as a fraction of $m_I$ is at most $\min(1,u_e/a)$.
+Passing from $\pi_I$ to $\pi_F$ and using $d_F/d_I\le2$ as in
+\eqref{eq:sparselll}, the expectation defining $V_e$ for this
+$I$ is at most
+\[
+                 4\E_{\pi_F}\left[a\min(1,u_e/a)^\alpha\right],
+\]
+with value zero at $a=0$. For any fixed $\eta>0$ the integrand
+without the four is bounded by
+$C_\eta u_e^\alpha+\eta(1-a)^\alpha$. For $a\ge1/2$ this is
+immediate. Otherwise use $a\min(1,u_e/a)^\alpha\le u_e$, absorbing
+$u_e\le2^{-\alpha}\eta$ in the second term or bounding it by
+$C_\eta u_e^\alpha$. Since $\pi_F$ leaves the coordinates of $e$
+unchanged, \eqref{eq:sparsetelescope} gives
+\[
+ V_e\le C'_\eta p_e^\alpha+4\eta D^{\alpha-1}\sum_{f\sim e} V_f .
+\]
+Sum and take $4\eta D^\alpha\le1/2$ to obtain \eqref{eq:sparseV}.
+
+Let $I_i$ delete all constraints through $i$ from $\mathcal H$,
+put $m=m_{\mathcal H}$ and $a_i=m/m_{I_i}$. By
+\eqref{eq:sparseV} and \eqref{eq:sparsetelescope},
+\begin{equation}\label{eq:sparseai}
+        \sum_i\E_{\pi_{I_i}}(1-a_i)^\alpha\le C_7\sum_e p_e^\alpha .
+\end{equation}
+In particular the relative entropy satisfies
+\begin{equation}\label{eq:sparseKL}
+             D_{\rm KL}(\pi_{\mathcal H}\Vert \pi)\le C_8\sum_e p_e^\alpha .
+\end{equation}
+Indeed, $d^2$ times this entropy is
+$\operatorname{Ent}_\pi m=\int m\log(m/\int m\,d\pi)\,d\pi$.
+By tensorization this is at most the sum of the integrals of the
+one-coordinate entropies. To see this, apply the relative entropy
+chain rule to $\pi_{\mathcal H}$ against the product $\pi$. Each
+conditional coordinate entropy relative to its reference marginal
+can only increase on average upon conditioning on all other
+coordinates instead of just the previous ones, by convexity.
+For coordinate $i$ use the constant $m_{I_i}$ along its line in
+the variational formula
+$\operatorname{Ent}(f)=\inf_{c>0}\int(f\log(f/c)-f+c)$.
+Where this constant vanishes $m$ is zero. Thus
+\[
+ \operatorname{Ent}_\pi m\le
+ \sum_i d_{I_i}^2\E_{\pi_{I_i}}[a_i\log a_i-a_i+1]
+   \le C_9 d^2\sum_i\E_{\pi_{I_i}}(1-a_i)^\alpha ,
+\]
+using \eqref{eq:sparselll} and the scalar estimate on $[0,1]$.
+This proves \eqref{eq:sparseKL}.
+
+\subsection*{Controlling determinants by conditional intervals}
+
+For a symmetric convex body $H\subseteq Q$, suppose that for each
+$i$ we have an enlargement $H^{(i)}\subseteq Q$ that leaves
+coordinate $i$ free in $[-1,1]$. Write $\beta_i=|H|/|H^{(i)}|$.
+We claim that with an absolute constant,
+\begin{equation}\label{eq:sparsepivot}
+                \Delta(C_H)\le C_{10}\sum_i(1-\beta_i)^\alpha/\beta_i .
+\end{equation}
+Let $h,m'$ be the half-length and midpoint of the fiber of $H$
+along $i$ over the other coordinates. Under the uniform law on
+the projection of $H^{(i)}$, set both to zero for empty fibers.
+The mean of $h$ is $\beta_i$ and $|m'|\le1-h$. Under uniform
+probability on $H$ the base law is reweighted by $h/\beta_i$.
+Thus
+\[
+ \E_H h\ge\beta_i,\quad \E_H |m'|\le1-\beta_i,\quad
+ |(C_H)_{ii}-1|=|\E_H(h^2+3m'^2)-1|\le5(1-\beta_i).
+\]
+
+In any coordinate order let $\gamma_i$ be three times the residual
+variance of coordinate $i$ after best linear prediction from earlier
+coordinates. Conditioning on all others gives
+$\gamma_i\ge\E_H h^2\ge\beta_i^2$. Also
+\[
+                   (C_H)_{ii}-\gamma_i\le C_{11}(1-\beta_i)^{7/4}.
+\]
+Indeed the left side is three times the squared norm of the
+orthogonal projection of $m'$ on the span of earlier coordinates
+in $L^2(U_H)$. Any variance-one linear form $Y$ there has
+$\|Y\|_8\le C_{12}$. To see this, $\Pr(Y>2)\le1/4$ and
+$\Pr(Y>0)=1/2$, so log concavity of the upper tail by
+Brunn--Minkowski on the caps gives exponential decay. Use symmetry
+for the lower tail. Thus
+$|\E_H Ym'|\le C_{12}(1-\beta_i)^{7/8}$ by H\"older and $|m'|\le1$.
+
+By successive Schur complements $\det C_H=\prod_i\gamma_i$.
+For $\beta_i\ge1/2$ we have $1/4\le\gamma_i\le3$ and
+$|\gamma_i-1|\le C_{13}(1-\beta_i)$. Thus
+$(C_H)_{ii}-1-\log\gamma_i\le C_{14}(1-\beta_i)^\alpha$ by the
+projection bound and Taylor expansion. For $\beta_i<1/2$ use
+$2+2\log(1/\beta_i)\le C_{15}(1-\beta_i)^\alpha/\beta_i$.
+This proves \eqref{eq:sparsepivot}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:sparse}]
+For $\pi_{\mathcal H}$-almost every $s$, the rescaled intersection
+$H_s$ has positive volume. Remove the constraints through $i$
+in its definition. The remaining constraints leave $z_i$ free,
+and the ratio $\beta_i$ in \eqref{eq:sparsepivot} is exactly
+$a_i(s)$. Multiplying by $m/d^2$ to integrate cancels the
+denominator, giving by \eqref{eq:sparselll} and \eqref{eq:sparseai}
+\[
+       \E_{\pi_{\mathcal H}}\Delta(C_{H_s})
+       \le C_{10}\sum_i \frac{d_{I_i}^2}{d^2}
+                   \E_{\pi_{I_i}}(1-a_i)^\alpha
+       \le C_{16}\sum_e p_e^\alpha .
+\]
+Zero volume fibers have zero weight on the left.
+
+Apply \eqref{eq:sparseid} to $K$ and to $H_s$, which has the
+same $G$ as $D_sK$ by linear invariance. In $\mathcal D$ the
+volume terms sum to $-2D_{\rm KL}(\pi_{\mathcal H}\Vert \pi)$,
+bounded by \eqref{eq:sparseKL} in absolute value. Use
+$\Delta(C_K)\ge0$ and the preceding estimate. The trace terms
+are the expectation of
+\[
+           \sum_i\big[3z_i^2-1-(3x_i^2-1)-(3y_i^2-1)\big]
+\]
+under conditioning on $x,y\in K$. Write the law of $(x_i,y_i)$
+there as $(\mu_i+\eta_i)^{\otimes2}$ with $\mu_i$ the uniform
+coordinate law. The constant term is zero. The linear term is
+\[
+              -2\int W\,d\eta_i=\frac2d\int_A W(x_i)\,d\mu .
+\]
+The quadratic term is bounded in magnitude by a constant times
+the squared marginal variation, so sums to $O(\sum_e p_e^2)$ by
+\eqref{eq:sparseTV} and bounded incidence. We conclude that
+\[
+ \mathcal D(K)\ge\frac2d\int_A\sum_i W(x_i)\,d\mu-C_{17}\sum_e p_e^\alpha .
+\]
+Use \eqref{eq:sparsefirst} and take $\epsilon$ sufficiently small,
+since $\alpha>3/2$. This proves the second inequality of
+\eqref{eq:sparseboth}.
+\end{proof}
+
+\section{Sharp variance bounds for midpoint averages}\label{sec:var}
+
+Recall from Section~\ref{sec:weights} that $Q=[-1,1]^n$ carries uniform probability $\mu$, $\pi$ is the law of the midpoint $s=(x+y)/2$ of two independent points $x,y$ of law $\mu$, $\rho_s=\Pr(x\notin K\text{ or }y\notin K\mid s)$, and $M=\int_{Q\setminus K}\sum_{i=1}^n W(x_i)\,d\mu(x)$.
+
+\begin{theorem}\label{thm:twoevents}
+Let $K\subseteq Q$ be an unconditional convex body. No axis
+contacts are required. For independent uniform cube points set
+$R_1(s)=\Pr(x\in K\mid s)$ and $R_2(s)=\Pr(x,y\in K\mid s)=1-\rho_s$.
+Then
+\begin{equation}\label{eq:twoevents}
+           \Var_\pi R_1\le M/6,\qquad \Var_\pi R_2\le 2M/3 .
+\end{equation}
+Both constants are sharp in every dimension.
+\end{theorem}
+
+\subsection*{The interval calculation}
+Write $J(b)=-\int_0^b W(x)\,dx$ and $U(b)=J(b)/3$ for $0\le b\le1$. Direct integration gives
+\[
+  U(b)=b-b^3+(1+b)^2\log((1+b)/2)-(1-b)^2\log((1-b)/2).
+\]
+Products at zero are interpreted by continuity. For independent uniform $x,y\in[-1,1]$ write $V(b,c)$ for the variance of the conditional probability of $|x|\le b, |y|\le c$ given their midpoint. Assume $0\le b\le c\le1$, and set
+\[
+        r=(b+c)/2,\quad \sigma=(c-b)/2,\quad t=1-r,\quad e=1-\sigma=t+b .
+\]
+For $z=1-|(x+y)/2|$ the density is $2z$ on $[0,1]$. The conditional probability, by intersecting intervals, is $((z-t)_+-(z-e)_+)/z$. The first moment is $bc$ and integration gives, with logarithmic products interpreted by continuity,
+\[
+ V(b,c)=b^2-2bt+2t^2\log(e/t)-2b^2\log e-b^2c^2.
+\]
+For $c=1$ this gives
+\[
+ J(b)-6V(b,1)=3b\left[(1-b)(3+b)-4(1+b)\log\frac2{1+b}\right]\ge0.
+\]
+Indeed $2\log z\le z-z^{-1}$ for $z\ge1$ by differentiation, applied at $2/(1+b)$.
+
+\subsection*{Two endpoint tests}
+
+We claim $V(b,c)\le U(b)+U(c)$. At fixed $r$,
+\[
+ \partial_\sigma V(r-\sigma,r+\sigma)=4b(\log(1-\sigma)+c\sigma)\le0.
+\]
+Thus $V(b,c)\le v(r):=V(r,r)$, with
+\[
+ v(r)=(1-r)^2\left(2\log(1/(1-r))-3+4(1-r)-(1-r)^2\right).
+\]
+We use three ranges.
+
+\begin{enumerate}
+\item If $b\le .3$, the conditional probability is bounded by $b/e\le2b/(1+b)$. Its variance is at most a quarter of this last bound squared. Since $U''(b)=-6b+4\operatorname{arctanh}b\ge-2b$ and $U'(0)=3-4\log2$, we have
+\[
+              U(b)\ge(3-4\log2)b-b^3/3\ge .19b\ge b^2/(1+b)^2 .
+\]
+The last step uses monotonicity of $b/(1+b)^2$.
+
+\item For $.3\le b\le .75$, $U(b)>.048$ by the endpoints since $U'=-W/3$ has one sign change from positive to negative in the interior. On the other hand $v(r)<.048$ everywhere. Indeed
+\[
+ v'(r)=4(1-r)(r+r^2+\log(1-r)).
+\]
+The parenthesis increases until $1/2$ and decreases afterwards, and is still positive at $.68$. At the interior maximum substitution gives $v(r)=r^2(1-r)^2\le(.68\cdot .32)^2<.048$. The decimal comparisons here and above can be checked by replacing $\log z$ for $z\ge1$ by $2\sum_{j=0}^{24} a^{2j+1}/(2j+1)$ with $a=(z-1)/(z+1)$ and adding at most $2a^{51}/(51(1-a^2))$ for an upper bound. The endpoints give $U(.3)>.059$ and $U(.75)>.049$.
+
+\item Let $b\ge.75$, so $0\le \sigma\le t\le1/4$. For $0<u\le1/4$ we have
+\[
+ U(1-u)\ge u^2\left(\log(2/u)-3/2+3u/4\right)
+\]
+by $\log(1-u/2)\ge-u/2-u^2/(8(1-u/2))$. For $t>0$ put $x=\sigma/t$. Use this estimate at $u=t(1\pm x)$, including zero by continuity. Since
+\[
+ (1+x)^2\log(1+x)+(1-x)^2\log(1-x)\le3x^2
+\]
+by the second derivative $6+2\log(1-x^2)\le6$, we get
+\[
+ \frac{U(b)+U(c)-v(r)}{t^2}
+ \ge 2\log 2-5t/2+t^2
+      +x^2\left(2\log(2/t)-6+9t/2\right).
+\]
+Both coefficients on the right decrease up to $t=1/4$. There the constant is above $.82$ and the coefficient of $x^2$ above $-.72$, using $\log2>.693$. This proves the claim, with $t=0$ immediate.
+
+\end{enumerate}
+\subsection*{Tensorization and sharpness}
+
+Apply the product variance bound to the independent midpoint coordinates. For the summand at $i$, condition on all other midpoints. The law of all other pairs is then independent of the midpoint in $i$. By convexity of the variance as a quadratic form, the conditional variance of the averaged probability is at most the average of the variances after fixing all the other pairs. For fixed pairs the two section half-lengths in $i$ are $b$ and $c$ (zero for empty sections), and the one-coordinate probabilities are precisely those above. For one test take $c=1$ without reordering. For two tests interchange the endpoints if needed and apply the symmetric bound. In either case averaging $J(b)$ for the original first endpoint gives exactly $\int_{Q\setminus K} W(x_i)\,d\mu$ by the zero mean of $W$ and the centered interval sections. The original second endpoint gives the same value. Summation proves \eqref{eq:twoevents}.
+
+On $K=\{|x_1|\le b\}\cap Q$ let $b\uparrow1$. Then $J(b)\sim 3(1-b)^2\log(1/(1-b))$. The difference $J(b)-6V(b,1)$ is $O((1-b)^3)$ by the logarithm expansion, and $V(b,b)\sim2(1-b)^2\log(1/(1-b))$. This proves both sharpness assertions.
+
+\section{A dimension-free expansion}\label{sec:expansion}
+
+Let $\mu$ be uniform probability on $Q=[-1,1]^n$, let $x,y$
+be independent with law $\mu$, and write $\pi$ for the law of
+$s=(x+y)/2$. Write $L(t)=\log(\mathrm e/t)$ on $(0,1]$, with
+positive powers of $t$ times powers of $L(t)$ extended by zero
+at zero, and recall the scalar weight $W$ from Section~\ref{sec:weights}.
+
+\begin{theorem}\label{thm:expansion}
+Suppose $K\subseteq Q$ is an origin-symmetric convex body,
+$A=Q\setminus K$, $p=\mu(A)\le1/2$ and $d=1-p$. Then
+\begin{equation}\label{eq:expansion}
+ \mathcal D(K)=\frac2d\int_A\sum_{i=1}^n W(x_i)\,d\mu(x)
+                                 +O(p^\beta L(p)^2)
+\end{equation}
+with $\beta=4/3$. If $K$ is invariant under coordinate sign changes,
+one may take $\beta=8/5$. The implicit constants are absolute.
+\end{theorem}
+
+\subsection*{The midpoint operator}
+
+Define $Tf(s)=\E[f(x)\mid s]$. We claim that
+\begin{equation}\label{eq:midnorm}
+       \|Tf\|_{L^2(\pi)}\le\|f\|_{L^q(\mu)}
+\end{equation}
+for $q=3/2$, and also for $q=5/4$ if $f$ is invariant under all
+coordinate sign changes. It suffices to prove the one-coordinate
+bounds. Indeed, for two coordinates first apply the estimate in the
+second coordinate for fixed first output, then interchange the
+outer exponent two and the inner exponent $q$ by Minkowski's
+integral inequality and apply the first coordinate estimate.
+Iteration proves the claim, since averaging one coordinate preserves
+the required symmetries in the others.
+
+In one dimension rescale to $[0,1]$ and condition instead on the
+sum. Its density is $\min(s,2-s)$ on $[0,2]$. Thus $T^*T$ for this
+operator has kernel
+\[
+                 -\log\max(x,y)-\log(1-\min(x,y)).
+\]
+Indeed integrate the reciprocal sum density from $\max(x,y)$ to
+$1+\min(x,y)$. Put $w(x)=x(1-x)$ and $\mathcal L h=(wh')'$.
+For polynomial $f$, $h=T^*Tf$ satisfies
+\[
+     wh'=x\int_0^1 f-\int_0^x f,\qquad
+        \mathcal Lh=\int_0^1 f-f,\qquad \int_0^1 h=\int_0^1 f .
+\]
+In particular $h$ is a polynomial, since the numerator for $h'$
+vanishes at both endpoints. The operator preserves symmetry
+under $x\mapsto1-x$.
+
+We show for positive polynomial $h$ and $r=3$, or $r=5$ with
+this reflection symmetry, that
+\begin{equation}\label{eq:midSob}
+        \|h\|_r^2\le\left(\int h\right)^2+\int w(h')^2,
+\end{equation}
+where integrals are over $[0,1]$. On polynomials $\mathcal L$ is
+symmetric under integration by parts and triangular on monomials
+with eigenvalues $-j(j+1)$ in degree $j$. Reflection commutes
+with the operator, so the eigenpolynomial in degree $j$ has parity
+$(-1)^j$ about the midpoint by its leading term. Thus the gap
+$\lambda$ is two in general and six in the symmetric subspace.
+In particular, writing $E(u)=\int w(u')^2$, we have
+\[
+  \int u^2-\left(\int u\right)^2\le E(u)/\lambda,\qquad
+  \int(\mathcal L u)^2\ge\lambda E(u).
+\]
+Both extend to smooth functions in the same class by polynomial
+approximation in two derivatives and symmetrization when required.
+
+Set $v=\exp(t\mathcal L)h^r$ on the finite-dimensional polynomial
+space of degree at most $r\deg h$ and put $u=v^{1/r}$. The solution
+$v$ remains at least the positive minimum of $h^r$. Indeed at a
+spatial minimum $\mathcal L v\ge0$, including at the endpoints by
+the signs of $w'$. Apply the minimum argument first to
+$v+\epsilon t$ and let $\epsilon\downarrow0$. The spectral
+decomposition gives convergence of $v$ with all derivatives
+to the constant $\int h^r$.
+
+The equation $u_t=\mathcal L u+(r-1)w(u')^2/u$ gives
+\[
+   \frac d{dt}\int u^2=2(r-2)E(u),\qquad
+   -\frac12\frac d{dt}E(u)
+       =\int(\mathcal L u)^2+(r-1)\int(\mathcal L u)w(u')^2/u .
+\]
+The last expression equals
+\[
+ 2E(u)+\int w^2\left((u'')^2-\frac{r-1}{2}u''\frac{(u')^2}u
+                             +\frac{r-1}{2}\frac{(u')^4}{u^2}\right).
+\]
+Indeed $\int(\mathcal L u)^2=2E(u)+\int w^2(u'')^2$ by expanding
+and using $w''=-2$. In the other integral use $ww'=(w^2)'/2$
+and integrate by parts. The bracket is nonnegative at $r=3$.
+At $r=5$ it is at least $(u'')^2/2$ by completing the square,
+and $\int w^2(u'')^2\ge4E(u)$ by the improved gap.
+Thus $-E'(t)/2$, with $E(t)=E(u(t))$, is at least $2E(t)$ or
+$4E(t)$ respectively. Integrating yields
+\[
+      \|h\|_r^2\le \int h^2+\alpha E(h),
+      \qquad \alpha=1/2\ (r=3),\quad \alpha=3/4\ (r=5).
+\]
+Since $\alpha+1/\lambda\le1$, this proves \eqref{eq:midSob}.
+
+Now take $h=T^*Tf$ for strictly positive polynomial $f$ of the
+required symmetry. The kernel is nonnegative and preserves constants.
+By \eqref{eq:midSob} and integration by parts,
+\[
+ \|h\|_r^2\le\left(\int h\right)^2+E(h)=\int hf
+                =\|Tf\|_2^2\le\|h\|_r\|f\|_{r/(r-1)} .
+\]
+This proves \eqref{eq:midnorm} by positive polynomial approximation
+and $|Tf|\le T|f|$.
+
+\subsection*{The determinant remainder}
+
+For an origin-symmetric measurable subset $H$ of the cube of mass
+$\delta=1-\rho>0$, put $C_H=3\Cov U_H$ and
+$\Delta(C)=\tr(C-I)-\log\det C$. We claim
+\begin{equation}\label{eq:expdet}
+                  \delta\Delta(C_H)\le C\rho^2 L(\rho)^2 .
+\end{equation}
+Use zero on the left at zero mass. To see this put $U=\sqrt3 x$.
+For any event $F$ of mass $\alpha>0$,
+\[
+ \left\|\int_F(UU^\top-I)\,d\mu\right\|_{\rm F}\le C\alpha L(\alpha).
+\]
+Indeed for a matrix $B$ of Frobenius norm one,
+$\|U^\top B U-\tr B\|_q\le Cq$ for $q\ge2$.
+On the diagonal use the bound $C\sqrt q$ times the coefficient
+norm for linear combinations of independent centered variables
+bounded by an absolute constant. This follows by the secant bound
+on the exponential, giving a moment generating function at most
+$\cosh(tB_0)\le\exp(t^2 B_0^2/2)$ for a centered variable bounded by
+$B_0$ in magnitude, then integrating the Gaussian tail.
+The off-diagonal sum is four times its average restriction to
+$i\in I,j\notin I$ for independent fair membership in $I$.
+Condition first on the coordinates outside $I$ and apply the
+linear estimate. Then use the triangle inequality in $L^{q/2}$
+on the sum of squared row forms and apply the linear estimate to
+each row. This gives the claimed bound. Use
+$q=\max(2,\log(1/\alpha))$, apply H\"older and dualize.
+
+For small $\rho$ apply this estimate to the complement. Then
+$\|C_H-I\|_{\rm F}=O(\rho L(\rho))$, giving \eqref{eq:expdet} by
+the quadratic bound for the scalar remainder near one. Otherwise
+use the estimate on $H$ to get $\|C_H-I\|_{\rm F}=O(L(\delta))$.
+Every unit projection of $U$ has density bounded by an absolute
+constant. Indeed the density is even log-concave by Brunn--Minkowski.
+If its peak is $M_0$, its value at $1/M_0$ is at most $M_0/2$
+by integration, and thereafter it is at most $M_0 2^{-M_0 t}$
+at $t$ by log concavity. Integrating the second moment gives
+$1\le C/M_0^2$. The conditional projection density on $H$ is
+therefore at most $C/\delta$, so $\lambda_{\min}(C_H)\ge c\delta^2$
+by excluding a small centered interval. Taylor above $1/2$ and
+the eigenvalue bound below it give
+$\Delta(C_H)\le C L(\delta)\|C_H-I\|_{\rm F}^2$.
+Boundedness of $\delta L(\delta)^3$ proves \eqref{eq:expdet}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansion}]
+Let $\rho_s=\Pr(x\in A\text{ or }y\in A\mid s)$ and use
+$z_i=(x_i-y_i)/(2-2|s_i|)$. Conditional on $s$, the vector $z$
+is uniform on $Q$. The rescaled intersection in these coordinates
+corresponds to $x,y\in K$. Its relative mass is $1-\rho_s$, and
+the midpoint law for two uniform points of $K$ has density
+$(1-\rho_s)/d^2$ relative to $\pi$. By \eqref{eq:midnorm},
+\[
+       \E_\pi\rho_s^2\le 4\|T\mathbf1_A\|_2^2\le4p^\beta.
+\]
+We can assume $p>0$. Splitting at $\rho_s=p$ and using monotonicity
+of $tL(t)$ gives
+$\E_\pi[\rho_s^2 L(\rho_s)^2]\le(p^2+4p^\beta)L(p)^2$.
+
+Write $D(x)=3|x|^2-n$ for the centered quadratic here. For a
+symmetric body $H$ of relative mass $\delta$ in $Q$ we have
+\[
+       G(H)=2\log\delta+\frac1\delta\int_{Q\setminus H}D\,d\mu
+                                +\Delta(C_H).
+\]
+Apply this to $K$ and the rescaled intersections. The logarithms
+of the relative masses together cost $O(p^\beta)$, since
+$(1-\rho)\log(1-\rho)=-\rho+O(\rho^2)$ and
+$\E_\pi\rho_s=2p-p^2$. The determinant remainders cost
+$O(p^\beta L(p)^2)$ by \eqref{eq:expdet}. On empty fibers all
+weighted terms vanish, including the centered integral because
+$\E[D(z)\mid s]=0$. Up to the stated error we obtain
+\[
+ \mathcal D(K)=\frac2d\int_A D(x)\,d\mu(x)
+  -\frac{\E[(\mathbf1_A(x)+\mathbf1_A(y)
+               -\mathbf1_A(x)\mathbf1_A(y))D(z)]}{d^2}.
+\]
+Put $f(x)=\mathbf1_A(x)-p$. The numerator in the fraction is
+$2d\,\E[\mathbf1_A(x)D(z)]-\E[f(x)f(y)D(z)]$.
+The last expectation has absolute value bounded by
+$2\sum_i\|\E[f(x)\mid x_i]\|_1^2$, since the centered quadratic
+is a sum of coordinate tests bounded by two and $x,y$ are
+independent. This sum is $O(p^2L(p))$. Indeed choose a sign
+function in each coordinate attaining the one-norm. Centering the
+sign functions and combining with any coefficients of unit
+Euclidean norm gives an $L^q$ norm at most $C\sqrt q$ by the
+linear estimate above. Its integral over $A$ is $O(p\sqrt{L(p)})$
+by H\"older as before. Dualize in the coefficients and square.
+Finally $D(x)-\E_y D(z)=\sum_i W(x_i)$, giving \eqref{eq:expansion}.
+\end{proof}
+
+\section{A polynomial neighborhood in the unconditional case}\label{sec:polybox}
+
+As in Section~\ref{sec:weights}, write $Q=[-1,1]^n$, $p=1-|K|/2^n$, and $L(t)=\log(\mathrm e/t)$ for $0<t\le1$.
+
+\begin{theorem}\label{thm:polybox}
+Let $n\ge2$ and suppose that $K\subseteq Q$ is an unconditional convex body and
+contains every coordinate unit vector. There are absolute
+$c,c'>0$ such that
+\[
+       0<p\le c n^{-20}\quad\Longrightarrow\quad
+                \mathcal D(K)\ge c' n^{-3/2}p^{3/2}L(p).
+\]
+\end{theorem}
+
+\begin{proof}
+Work on the positive cube with Lebesgue measure, the law of the
+absolute values. For $z=x_{\hat i}$ let $b_i(z)$ be the length
+of the allowed positive interval in coordinate $i$, zero off
+the projection. Put $f_i=1-b_i$. With $J(b)=-\int_0^b W(x)\,dx$,
+the scalar estimate for $J$ gives
+\[
+ M=\int_A\sum_i W(x_i)\,d\mu(x)=\sum_i\int J(b_i),\qquad
+               J(b)\ge c_0 b(1-b)^2 L(1-b).
+\]
+On the projection $f_i$ is convex and nondecreasing separately,
+and $f_i(0)=0$. Let $D_i=\{z:b_i(z)\ge1/2\}$.
+For any fixed $i$ the terms of $M$ at the other coordinates give,
+with $r=\max_j z_j$,
+\begin{equation}\label{eq:polyenergy}
+ M\ge \int_{D_i}\sum_{j\ne i}J(z_j)\partial_j f_i(z)\,dz
+ \ge c_0\int_{D_i}(1-r)^2L(1-r)\,z\cdot\nabla f_i(z)\,dz .
+\end{equation}
+For the first inequality fix all coordinates other than $i,j$.
+In this planar section the decreasing graph $x_i=b_i(z)$ has,
+where strictly decreasing, inverse graph $z_j=b_j(x_{\hat j})$.
+Substitute $dx_i=-\partial_j f_i\,dz_j$ in the term for $j$.
+One can first work on compact subintervals inside the projection,
+where convexity gives absolute continuity. Constant portions
+contribute zero and a vertical terminal segment only supplies an
+additional nonnegative term. Pass to the full interval by monotone
+convergence and integrate over the other coordinates. The second
+inequality uses monotonicity of $t^2L(t)$.
+
+For $0<t<1/(2n)$ we claim
+\begin{equation}\label{eq:polyinner}
+     \int_{D_i\cap\{1-r\ge t\}} f_i
+             \le C\left(n^2+\frac1{tL(t)}\right)M .
+\end{equation}
+Use radial integration in the $(n-1)$-cube, with density
+$h r^{h-1}$, $h=n-1$. On a ray $D_i$ extends to some $R\le1$
+and $a(r)=f_i(r\omega)$ is nondecreasing convex with $a(0)=0$.
+Through $r_0=1-1/(2n)$ use $ra'(r)\ge a(r)$ and
+$(1-r)^2L(1-r)\ge1/(4n^2)$ in \eqref{eq:polyenergy}.
+For $r_0<r<R$ write $a(r)=a(r_0)+\int_{r_0}^r a'(s)\,ds$.
+The integral of the constant term with weight $r^{h-1}$ is at
+most $a(r_0)/(2n)$. It is bounded by $Cn^2$ times the radial
+integral on the right of \eqref{eq:polyenergy} without the
+factor $h$. Indeed on $[r_0-1/(4n),r_0]$ we have $r^h\ge c_1$
+and the integral of $a'$ is at least $a(r_0)/(4n)$ by convexity.
+For the other term interchange integrals. The weight at $s$
+is at most $1-s$, bounded by
+$C s^h(1-s)^2 L(1-s)/(t L(t))$ for $r_0\le s\le1-t$.
+This proves \eqref{eq:polyinner}.
+
+The product variance bound for the hole indicator gives
+$p/2\le p(1-p)\le\sum_i\int b_i f_i$.
+Take $t=\sqrt{p/n}$, with $c$ small enough that $t<1/(2n)$ and
+$tL(t)\le n^{-2}$. The part with $f_i\ge t$ contributes at most
+$CM/(tL(t))$ by the bound for $J$. For $f_i<t$ and $1-r\ge t$
+sum \eqref{eq:polyinner} over $i$. The remaining regions with
+$f_i<t$ have combined measure at most $n^2t$ by a union bound on
+each graph. The sum of integrals of $f_i^2$ there is at most
+$CM/L(t)$ by $b_i\ge1/2$. Thus by Cauchy--Schwarz
+\[
+               p\le C\left(\frac{nM}{tL(t)}
+                           +n\sqrt{\frac{tM}{L(t)}}\right).
+\]
+Either term yields $M\ge c_2 n^{-3/2}p^{3/2}L(p)$. Apply
+Theorem~\ref{thm:expansion} with exponent $8/5$. The relative
+error is $O(n^{3/2}p^{1/10}L(p))$, uniformly small under
+$p\le cn^{-20}$ by decreasing $c$.
+\end{proof}
+
+\section{Conditional interval mixtures}\label{sec:mixture}
+
+Here we keep the gains in two applications of Jensen's inequality.
+They measure how much the lengths of the coordinate sections can vary
+when the other midpoint coordinates are known. This gives a different
+estimate from Theorem~\ref{thm:polybox}, with a larger range of $p$. Section~\ref{sec:quantile} improves the range further.
+As before, $Q=[-1,1]^n$, $p=1-|K|/2^n$, $L(t)=\log(\mathrm e/t)$ with $tL(t)$ extended by zero at zero, and $x_{\hat i}$ denotes the coordinates other than $i$.
+
+\begin{theorem}\label{thm:mixture}
+Let $K\subseteq Q$ be an unconditional convex body, $n\ge2$. Let $B_i(z)$ be the
+half-length of the section in coordinate $i$ above $z=x_{\hat i}$,
+zero for an empty section. Set
+\[
+               V=\sum_i\Var\big(B_i(X_{\hat i})\big),\qquad X\sim U_K .
+\]
+There are absolute positive constants such that
+\begin{equation}\label{eq:mixture}
+          \mathcal D(K)\ge cV-Cnp^4\qquad (p\le c_0).
+\end{equation}
+If $K$ contains every coordinate unit vector, then
+\begin{equation}\label{eq:mixturecontact}
+ 0<p\le c_1 n^{-2}\quad\Longrightarrow\quad
+              \mathcal D(K)\ge c_2 V\ge c_3 p^2/n^3>0 .
+\end{equation}
+Also $\mathcal D(K)\ge c V$ if $K$ contains
+$\prod_j[-1+\tau_j,1-\tau_j]$ for some $0\le\tau_j<1$ with
+$\sum_j\tau_j L(\tau_j)$ sufficiently small.
+\end{theorem}
+
+\subsection*{Reduction to two scalar gains}
+
+Take independent $X,Y$ with law $U_K$ and put $s=(X+Y)/2$,
+$t=(X-Y)/2$. In this section we use the midpoint law induced by
+two independent uniform samples from $K$ unless the reference cube law is specified. With $h$ denoting
+differential entropy, the joint change of variables and the
+conditional uniform law on $D_sK$ give
+\[
+ \mathcal D(K)=2h(s)-n\log3-2\log\det\Cov X
+                                  +\E\log\det\Cov(t\mid s).
+\]
+By the entropy chain rule $h(s)\ge\sum_i h(s_i\mid s_{\hat i})$.
+The covariance of $X$ is diagonal. For the last determinant
+use successive Schur complements. At each $s$ the residual variance
+after linear prediction from preceding coordinates is at least the
+mean conditional variance given all the other coordinates of $t$.
+
+Fix $i$ and put $B=B_i$, $m=\E B(X_{\hat i})$,
+\[
+     b=B(X_{\hat i})/m,\qquad c=B(Y_{\hat i})/m,\qquad w=s_{\hat i}.
+\]
+The normalized lengths $b,c$ are
+independent with the same law and mean one before conditioning on $w$.
+On the base cube of the other coordinates use uniform probability
+$\mu_0$. The law of $X_{\hat i}$ has density $B/d$ relative to
+$\mu_0$, with $\int B\,d\mu_0=d$. Thus $d\le m=\int B^2\,d\mu_0/d\le1$,
+$0<b,c\le1/d$ almost surely and $\E|b-1|\le 2p/d$.
+
+Given the two bases, $u=s_i/m$ has density $f_{bc}$, and given
+also $u$, $t_i/m$ is uniform on an interval of half-length $\ell$,
+where
+\[
+  \ell=\ell_{bc}(u)=\max(0,\min(b,c,(b+c)/2-|u|)),\qquad
+  f_{bc}=\ell/(bc).
+\]
+These formulas follow by intersecting the two intervals and using
+the Jacobian two. Write $\E_w$ for conditional expectation over the
+bases given $w$. Set
+\[
+             F=\E_w f_{bc},\qquad P=\E_w[f_{bc}\ell^2]/F
+                           \quad\text{where }F>0 .
+\]
+Given $w$ and $u$, the posterior base law has density $f_{bc}/F$ relative
+to the base law given $w$. The pivot bound above is $m^2P/3$, while
+$\Var X_i=m^2\E b^2/3$. Since $h(s_i\mid w)=\log m-\E\int F\log F\,du$,
+the contribution of $i$ to our lower bound is
+\[
+                 \E\int F\log(P/F^2)\,du-2\log\E b^2 .
+\]
+All marginal entropies of $s$ are finite by bounded densities and
+compact support. The logarithms of $b,c$ are integrable by the base
+density. Under the sampled law $\log f_{bc}$ is integrable since
+$f_{bc}\le1/\max(b,c)$ and its negative logarithm on $0<f_{bc}<1$
+is integrated against $f_{bc}$ on bounded support. This gives
+integrability of $\log\ell$ and hence of $\log P$ by Jensen.
+
+Put $\phi(x)=x-1-\log x$, $g(x)=\phi(x^2)$ and
+\[
+ H_{bc}(u;w)=2\big(f_{bc}\log(f_{bc}/F)-f_{bc}+F\big)
+                                    +f_{bc}\phi(\ell^2/P)\ge0 .
+\]
+A term multiplied by $f_{bc}=0$ is zero; in particular, where $f_{bc}=0$
+and $F>0$ we have $H_{bc}=2F$. On $F=0$ use $H_{bc}=0$
+almost surely. The affine corrections vanish upon conditional
+averaging. Since $\ell/f_{bc}=bc$ on the support,
+\[
+       \E\int F\log(P/F^2)\,du=4\E\log b+\E\int H_{bc}\,du .
+\]
+Using $\log\E b^2\le\E b^2-1$, it suffices to bound below
+\begin{equation}\label{eq:mixcost}
+                       \E\int H_{bc}\,du-2\E g(b).
+\end{equation}
+
+\subsection*{Conditional estimates}
+
+Choose $0<\delta<1/16$ to be made small below. Call a length $b$
+near if $|b-1|\le\delta$ and far otherwise. Take $p$ small enough
+that far implies $b<1-\delta$. Write
+\[
+  v_N=\E[(b-1)^2\mathbf1_{\{b\ {\rm near}\}}],\qquad
+  v_F=\E[(b-1)^2\mathbf1_{\{b\ {\rm far}\}}].
+\]
+Let $N$ denote the event that both lengths are near. We specify
+the approximations required of $F,P$ below and later verify them
+outside an exceptional set of $w$.
+
+\paragraph{Two near lengths.}
+For $1/2\le |u|\le1-4\delta$ write $r=1-|u|$. On $N$,
+$\ell=r+(b+c-2)/2$ lies between $3r/4$ and $5r/4$.
+Suppose $r^2/2\le P\le2r^2$ on this range.
+Here $f_{bc}\ge c_*r$ on $N$ and
+$\phi(x)\ge c_*(x-1)^2$ on the resulting compact positive range
+of $\ell^2/P$, with absolute $c_*>0$ which may decrease. Thus
+\[
+         \E_w[\mathbf1_N H_{bc}]\ge
+          \frac{c_*}r\Pr_w(N)\Var_w(b+c\mid N).
+\]
+Indeed the squared difference of $\ell^2$ from $P$ dominates
+the variance after averaging on $N$, and the derivative of
+$\ell^2$ in $b+c$ is at least $3r/4$. Integration in $u$ yields
+a factor at least $c_*\log(1/(8\delta))$. Fix $\delta$ so small
+that this exceeds 100.
+
+\paragraph{One far length.}
+First set $c=1$ and substitute reference values $F=r=1-|u|$,
+$P=r^2$ on $|u|<1$. For $0<b<1$ the integral of $H_{b1}$ there
+equals
+\[
+                  g(b)+\frac1b\int_{-1}^1\ell_{b1}^3/r^2\,du-b^2 .
+\]
+Since $\int\ell_{b1}=b$, Jensen with weight $r$ on the support gives
+\[
+    \int_{-1}^1\ell_{b1}^3/r^2\,du
+        \ge b^3\left(\int_{|u|\le (1+b)/2}r\,du\right)^{-2}
+        \ge b^3/(1-\delta^2/4)^2\qquad (b\le1-\delta).
+\]
+Fix $\gamma>0$ depending only on $\delta$ so the excess over $g(b)$
+is at least $2\gamma b^2$. For any fixed $0<a<1/4$ there are a
+compact range $I=\{\epsilon\le |u|\le1-\epsilon\}$ and
+$0<\zeta<\delta$ such that
+\begin{equation}\label{eq:mixfar}
+     \int_I H_{bc}\,du\ge g(b)+\gamma b^2
+                 \qquad (a\le b\le1-\delta,\ |c-1|\le\zeta)
+\end{equation}
+whenever $F,P$ are sufficiently close to $r,r^2$ uniformly on $I$.
+Indeed at the reference one can restrict the integral uniformly
+by the support bound $|u|\le1-\delta/2$ for nonzero $\ell_{b1}$
+and boundedness around zero for $b\ge a$. On $I$ the integrand is
+continuous even across zero length. We can interchange $b$ and $c$.
+
+\paragraph{Very short lengths.}
+Under uniform probability on the projection, denote the distribution
+function of $b=B/m$ by $U(x)$. Its survival function $1-U(x)$ is
+log-concave by Brunn--Minkowski applied to the sections of the
+convex set $\{(z,x):B(z)>mx,\ x\ge0\}$. It starts at one, and
+$U(1/2)\le2p/d$ by integrating $1-B$ on the projection. Thus for
+$0<x\le1/2$ and $p$ sufficiently small,
+\[
+        U(x)\le-2x\log(1-U(1/2))\le 3x U(1/2).
+\]
+Thus $[1/4,1/2]$ has probability at least $U(1/2)/4$.
+The actual base law reweights by $b$ divided by its projection
+mean in $[d,1/d]$. Setting
+$J_F=\E[b^2\mathbf1_{\{a\le b<1-\delta\}}]$,
+we obtain
+\[
+   U(1/2)\le C J_F,\qquad v_F\le C J_F,\qquad
+   \E[g(b)\mathbf1_{\{b<a\}}]\le C a^2L(a) J_F .
+\]
+For the second inequality use $b\ge1/2$ on the remaining part.
+For the third use $b g(b)\le C aL(a)$ on $0<b<a$.
+Fix $a$ so small that the last bound is at most $\gamma J_F/8$.
+
+\subsection*{Exceptional conditional laws}
+
+Fix $0<\xi<1/100$ as small as needed depending on the preceding
+thresholds. Write $z,z'$ for independent uniform points of the base
+cube, with midpoint $w$ of reference law $\pi_0$. Use the cube
+midpoint operator $T$ on this base. For a small fixed $\kappa>0$ set
+\[
+             \mathcal B=\{w:T(1-B)(w)>\kappa\}.
+\]
+The actual law of the pair of bases and its midpoint marginal
+have respective densities relative to their reference laws given by
+\[
+   B(z)B(z')/d^2,\qquad R(w)/d^2,\qquad R(w)=\E_{\rm ref}[B(z)B(z')\mid w].
+\]
+Off $\mathcal B$ we have $1-2\kappa\le R\le1$ and
+\[
+          \E_w[|b-1|+|c-1|]\le 2(\kappa+p)/(d(1-2\kappa)).
+\]
+Thus for $\kappa,p$ sufficiently small we have $\Pr_w(N)\ge .99$
+and all the approximations required above. Indeed on either fixed
+compact range of $u$, both $f_{bc}$ and $f_{bc}\ell^2$ are bounded
+uniformly for $b,c\le2$, since $f_{bc}\le1/\max(b,c)$ and
+$\max(b,c)\ge|u|$ on its support. They are uniformly continuous near
+$(b,c)=(1,1)$ there, and $r$ is bounded away from zero.
+
+By \eqref{eq:midnorm} with exponent $5/4$ and $0\le1-B\le1$,
+$\pi_0(\mathcal B)\le C_\kappa p^{8/5}$. By duality,
+\[
+       \|T^*\mathbf1_{\mathcal B}\|_{L^5(\mu_0)}
+                            \le\pi_0(\mathcal B)^{1/2}.
+\]
+Indeed $\mathcal B$ and $T^*\mathbf1_{\mathcal B}$ are invariant
+under coordinate sign changes, allowing restriction to even tests
+by sign averaging. Under the actual law the conditional probability
+of $\mathcal B$ given $X_{\hat i}=z$ is at most
+$T^*\mathbf1_{\mathcal B}(z)/d$. For any nonnegative bounded test
+$A_0$ of the first base this gives
+\begin{equation}\label{eq:mixexception}
+      \E[A_0\mathbf1_{\mathcal B}]\le
+            \xi\E A_0+C_{\xi,\kappa}\|A_0\|_\infty p^4 .
+\end{equation}
+Use Markov's inequality on $T^*\mathbf1_{\mathcal B}>d\xi$
+and $B/d\le1/d$. The same holds for the second base.
+
+\subsection*{Accounting for the gains}
+
+Write $Z=(b-1)\mathbf1_{\{b\ {\rm near}\}}$ and $Z'$ for the
+other copy. First,
+\[
+    \E[\mathbf1_N(Z+Z')^2]\ge 2\Pr(b\text{ near})v_N .
+\]
+The loss on $\mathcal B$ is at most $4\xi v_N+C_{\xi,\kappa}p^4$
+by \eqref{eq:mixexception}. To control the conditional centering
+we use the estimate on coordinatewise even functions
+\[
+        \|Th\|_2^2\le\left(\int h\,d\mu_0\right)^2
+                                      +\tfrac16\int h^2\,d\mu_0 .
+\]
+This follows from the one-coordinate eigenvalues of $T^*T$ in the
+proof of \eqref{eq:midnorm} by expansion in products of orthogonal
+polynomials. In particular
+\[
+ \E[\mathbf1_{\mathcal B^c}(\E_w Z)^2]\le
+     \frac{\big(\|T(BZ)\|_2+\sqrt{p\,d v_N}\big)^2}{d^2(1-2\kappa)}
+     \le .20 v_N+C(\E Z)^2 .
+\]
+For the first step use the actual midpoint density $R/d^2$ relative
+to $\pi_0$, and replace $B(z')$ by one in the reference conditional
+numerator for $\E_w Z$. The error in that numerator has squared norm
+at most $\E_{\rm ref}[B(z)^2 Z(z)^2(1-B(z'))^2]\le d v_N p$ by
+Jensen and independence. Use $BZ=0$ off the projection.
+For the second step $\int BZ\,d\mu_0=d\E Z$ and
+$\int B^2Z^2\,d\mu_0\le d v_N$, and we take $\kappa,p$ sufficiently
+small. Also $(\E Z)^2\le\Pr(b\text{ far})v_F=o(1)v_F$ as $p\to0$
+by centering and the first moment bound.
+
+By symmetry
+\[
+ \E_w[(Z+Z')\mathbf1_N]
+     =2\big(\E_w Z-\E_w[Z\mathbf1_{\{c\ {\rm far}\}}]\big).
+\]
+The second term in parentheses has squared norm at most
+$v_N\Pr(c\text{ far})$ by independence and Jensen. Using
+$(a_1+a_2)^2\le1.1a_1^2+11a_2^2$ and
+$\Pr_w(N)\ge .99$ off $\mathcal B$ therefore gives
+\[
+   \E\left[\mathbf1_{\mathcal B^c}
+       \frac{(\E_w[(Z+Z')\mathbf1_N])^2}{\Pr_w(N)}\right]
+            \le .95 v_N+o(1)v_F .
+\]
+Subtracting this from the second moment on $N$ off $\mathcal B$ gives
+\[
+ \E[\mathbf1_{\mathcal B^c}\Pr_w(N)\Var_w(b+c\mid N)]
+     \ge .8v_N-o(1)v_F-C_{\xi,\kappa}p^4 .
+\]
+The estimate for two near lengths gives at least
+$80v_N-o(1)v_F-C_{\xi,\kappa}p^4$ for this part of $\E\int H_{bc}$.
+This covers the near share of $2\E g(b)$, since
+$g(b)\le4(b-1)^2$ there.
+
+For one far length use \eqref{eq:mixfar} both ways.
+These events are disjoint from each other and from $N$.
+With $A_0=(g(b)+\gamma b^2)\mathbf1_{\{a\le b<1-\delta\}}$
+the contribution is at least
+\[
+          2(1-\xi-\Pr(|c-1|>\zeta))\E A_0-C_{\xi,\kappa,a}p^4
+\]
+by \eqref{eq:mixexception} and independence. Since $\E A_0\le C_a J_F$,
+choose $\xi$ sufficiently small and then $p$ small so this is at
+least $2\E A_0-\gamma J_F/2-C_{\xi,\kappa,a}p^4$. By the very
+short length estimate this leaves a positive multiple of $v_F$
+after subtracting the far share of $2\E g(b)$. Thus
+\eqref{eq:mixcost} is at least $c_*(v_N+v_F)-Cp^4$ with absolute
+constants. Since $m\le1$, summation gives \eqref{eq:mixture}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:mixture}]
+For the axis contact case put $f_i=1-B_i$ on the base projection.
+This is convex with $f_i(0)=0$. Let $\lambda=1-1/n$.
+The law of $\lambda X_{\hat i}$ relative to that of $X_{\hat i}$
+has density at most $\lambda^{-(n-1)}\le\mathrm e$ by monotonicity
+of $B_i$ along rays. Since $f_i(\lambda z)\le\lambda f_i(z)$,
+Jensen about the original mean gives
+\[
+       \mathrm e\Var(B_i(X_{\hat i}))\ge
+                          n^{-2}\big(\E f_i(X_{\hat i})\big)^2 .
+\]
+The product variance bound for the indicator of $K$ on $Q$ gives
+$pd\le\sum_i\int B_i(1-B_i)\,d\mu_0=d\sum_i\E f_i(X_{\hat i})$.
+By Cauchy--Schwarz, $V\ge p^2/(\mathrm e n^3)$.
+The error in \eqref{eq:mixture} is therefore absorbed under the
+condition in \eqref{eq:mixturecontact}.
+
+For the inscribed box assertion $p\le\sum_j\tau_j$ and
+\[
+        1-B(z)\le\tau_i+\sum_{j\ne i}
+                             \mathbf1_{\{|z_j|>1-\tau_j\}} .
+\]
+For one coordinate,
+$T\mathbf1_{\{|z_j|>1-\tau_j\}}\le\min(1,\tau_j/(1-|w_j|))$.
+Averaging the latter given any first point and a uniform second
+point costs at most $2\tau_jL(\tau_j)$, since the conditional
+density of $w_j$ is at most one. Thus
+$T^*\mathbf1_{\mathcal B}\le T^*T(1-B)/\kappa\le d\xi$ uniformly
+for a sufficiently small sum. This removes the additive error in
+\eqref{eq:mixexception} and throughout the rest of the proof.
+\end{proof}
+
+\section{Disjoint slices outside a box of quartiles}\label{sec:quantile}
+
+We improve the range of the comparison by bounding the sum of
+variances of the section lengths in terms of the missing volume.
+A slice just beyond a suitable quartile in one coordinate forces
+variation in the other coordinates. Truncating those other
+coordinates to the same box makes the slices for different
+coordinates disjoint.
+
+\begin{theorem}\label{thm:quantile}
+Let $n\ge2$ and let $K\subseteq Q=[-1,1]^n$ be an unconditional
+convex body containing all the coordinate unit vectors.
+Write $p=1-|K|/2^n$. Let $B_i(x_{\hat i})$ be the half-length
+of the section in coordinate $i$ at the remaining coordinates
+$x_{\hat i}$, zero off the projection. Put
+$V=\sum_i\Var_K B_i$, evaluating the half-lengths at a uniform
+point of $K$. There are absolute positive constants such that
+\begin{align}
+ 0<p\le c_0 &\quad\Longrightarrow\quad
+       V\ge c_1\min\{p^2/n,p/n^2\}, \label{eq:quantileV}\\
+ 0<p\le c_2/n &\quad\Longrightarrow\quad
+       \mathcal D(K)\ge c_3 V\ge c_4 p^2/n .\label{eq:quantileD}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+By unconditionality work on the positive cube $[0,1]^n$ with
+Lebesgue measure. The positive part $K_+$ of $K$ is closed
+under decreasing individual coordinates and has volume $d=1-p$.
+Use $\Pr_K,\E_K$ for the uniform law on $K_+$ in this proof.
+The distribution of each $B_i$ is unchanged.
+
+Take a lower quartile $t_i$ of $B_i$ on the \emph{full} uniform
+base cube $[0,1]^{n-1}$. Thus
+\[
+ \Pr_{\rm base}(B_i\le t_i)\ge1/4,\qquad
+ \Pr_{\rm base}(B_i\ge t_i)\ge3/4 .
+\]
+Set $\beta_i=1-t_i$. Since $\int B_i=d$, we have $\beta_i\le4p$.
+The base law under $K_+$ has density $B_i/d$. Thus both displayed
+probabilities under this law are at least $1/8$ for $p$ small,
+using $\int(1-B_i)=p$. By considering the side of the quartile
+opposite the mean, $(\E_K B_i-t_i)^2\le8\Var_K B_i$. Hence
+\[
+                  \E_K(B_i-t_i)^2\le9\Var_K B_i .
+\]
+
+Let $R=\prod_j[0,t_j]$. We can assume $|R|\ge9/10$. Indeed,
+for $X$ uniform on $K_+$,
+\[
+ \Pr_K(X_i>t_i)
+    =\E_K\left[\frac{(B_i-t_i)_+}{B_i}\right]
+    \le 2\E_K |B_i-t_i|,
+\]
+since $t_i\ge1/2$ and $B_i>0$ almost surely. Thus the union bound
+and Cauchy--Schwarz give $|R|\ge d(1-6\sqrt{nV})$.
+If $|R|<9/10$, taking $c_0$ small gives $V\ge c/n$, sufficient
+for \eqref{eq:quantileV}.
+
+Now fix $i$ with $\beta_i>0$. For
+\[
+                        t_i<s<t_i+\beta_i/(8n)
+\]
+the slice of $K_+$ at $x_i=s$ occupies at most $3/4$ of the full
+base cube by the quartile choice. It occupies at least
+$(3/4)(1-1/(8n))^{n-1}\ge21/32$ by interpolating the slice
+at $t_i$ toward the coordinate unit vector $e_i$. In the truncated
+base $R_{\hat i}=\prod_{j\ne i}[0,t_j]$ the slice therefore has
+relative volume between $1/2$ and $5/6$, since $|R_{\hat i}|\ge9/10$.
+
+For $j\ne i$ put $b'_j=\min(B_j/t_j,1)$ with $x_i=s$. This is
+the conditional probability of membership in the slice when
+resampling just coordinate $j$ in the truncated box. Apply the
+product variance bound to the slice indicator under the uniform
+law of $R_{\hat i}$, followed by Cauchy--Schwarz, to obtain
+\[
+     c\le\sum_{j\ne i}\E[b'_j(1-b'_j)],\qquad
+               \sum_{j\ne i}\E[b'_j(1-b'_j)^2]\ge c'/n .
+\]
+In the second sum one can replace the leading $b'_j$ by the
+slice indicator, by conditioning on all coordinates except $j$.
+On the accepted slice,
+$|B_j-t_j|\ge t_j(1-b'_j)\ge(1-b'_j)/2$. It follows that
+\[
+       \int_{R_{\hat i}}\mathbf1_{K_+}(s,x_{\hat i})
+                    \sum_j(B_j-t_j)^2\,dx_{\hat i}\ge c''/n .
+\]
+The integration regions for distinct $i$ are disjoint as $s$
+ranges over the specified intervals, since exactly one coordinate
+exceeds its own quartile. Integrating in $s$ and summing in $i$
+therefore gives $9dV\ge c''\sum_i\beta_i/(8n^2)$.
+
+Finally apply the product variance bound to the indicator of $K_+$
+in the full cube. We get
+\[
+ pd\le\sum_i\int B_i(1-B_i)=d\sum_i\E_K(1-B_i),\qquad
+             p\le\sum_i\beta_i+3\sqrt{nV}.
+\]
+Either $\sum_i\beta_i\ge p/2$, giving $V\ge c p/n^2$, or
+$3\sqrt{nV}\ge p/2$, giving $V\ge c p^2/n$.
+This proves \eqref{eq:quantileV}. For $p\le c_2/n$ with $c_2$
+sufficiently small, $np^4\le c_2^2 p^2/n$ and the minimum in
+\eqref{eq:quantileV} is $p^2/n$. Absorb the error in
+\eqref{eq:mixture} to obtain \eqref{eq:quantileD}.
+\end{proof}
+
+\section{A higher moment bound and a larger range}\label{sec:twostep}
+
+As in Sections~\ref{sec:weights}--\ref{sec:quantile}, take $Q=[-1,1]^n$ and $p=1-|K|/2^n$.
+
+\begin{theorem}\label{thm:twostep}
+Let $K\subseteq Q$ be an unconditional convex body, $n\ge2$, and
+let $V$ be as in Theorem~\ref{thm:mixture}. For absolute positive
+constants,
+\begin{align}
+ p\le c_0 &\quad\Longrightarrow\quad
+              \mathcal D(K)\ge c_1 V-Cnp^{10}. \label{eq:tenth}
+\end{align}
+If $K$ also contains all coordinate unit vectors, then
+\begin{equation}\label{eq:third}
+ 0<p\le c_2 n^{-1/3}\quad\Longrightarrow\quad
+       \mathcal D(K)\ge c_3 V\ge c_4\min\{p^2/n,p/n^2\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider $S=T^*T$ for the cube midpoint operator in
+Section~\ref{sec:expansion}. We claim that
+\begin{equation}\label{eq:higher}
+          \|Sf\|_{20}\le \|f\|_2
+\end{equation}
+under uniform probability for functions invariant under
+coordinate sign changes. As in \eqref{eq:midnorm}, the
+one-dimensional bound suffices by Minkowski's integral inequality.
+It suffices by positivity to treat nonnegative functions.
+
+First let $h$ be even and centered on $[-1,1]$, and put
+$v=\|h\|_2$. With $a=17/40$ we have
+\[
+                    \|Sh\|_2\le v/6,\qquad \|Sh\|_\infty\le av.
+\]
+Indeed in these coordinates the differential operator used above
+is $((1-x^2)P')'$. Its degree $j$ eigenpolynomial $P_j$, normalized
+to have mean square one, has eigenvalue $-\lambda_j=-j(j+1)$.
+Thus $S$ acts by $1/\lambda_j$ for $j\ge1$, giving the first bound.
+For the second, $P_j^2+(1-x^2)(P_j')^2/\lambda_j$ has derivative
+$2x(P_j')^2/\lambda_j$. Its maximum is attained at the endpoints.
+Also $P_j(1)^2=2j+1$, since $xP_j'-jP_j$ is orthogonal to $P_j$
+and we can integrate $xP_j'P_j$ by parts. Cauchy--Schwarz in the
+orthonormal expansion therefore gives the desired uniform bound
+by
+\[
+ \sum_{j\ge2,\ j\ {\rm even}}\frac{2j+1}{j^2(j+1)^2}
+ \le \frac5{36}+\frac9{400}+\frac{13}{1764}+\frac1{98}
+ < a^2 .
+\]
+The summands are $j^{-2}-(j+1)^{-2}$, decreasing, so the tail
+starting at eight is at most half the full sum starting at seven.
+The argument on polynomials extends by density.
+
+Normalize $f=1+h$ to have mean one, the zero case being immediate.
+Expanding the twentieth power and using both bounds, we get
+\[
+  \int (Sf)^{20}\le 1+\frac{(1+av)^{20}-1-20av}{36a^2}
+                              \le (1+v^2)^{10}.
+\]
+For the last inequality the two expressions agree to first order
+at zero. Comparing their second derivatives reduces to
+\[
+           R(v)=\frac{(1+19v^2)(1+v^2)^8}{(1+av)^{18}}\ge19/36 .
+\]
+The sign of $R'$ on $[0,\infty)$ is that of
+$19v^3-17av^2+3v-a$, which increases strictly since its derivative
+has negative discriminant and positive leading coefficient.
+Its zero lies between $.182$ and $.185$ by substitution.
+On this interval
+\[
+ R(v)\ge\frac{(1+19\cdot .182^2)(1+.182^2)^8}
+                   {(1+a\cdot .185)^{18}}>19/36
+\]
+by clearing denominators. This proves \eqref{eq:higher}.
+
+On the base cube of Section~\ref{sec:mixture}, positivity gives
+$T^*\mathbf1_{\mathcal B}\le S(1-B)/\kappa$.
+Since $0\le1-B\le1$ is even in every coordinate with mean $p$,
+\eqref{eq:higher} bounds the twentieth moment of the left side by
+$\kappa^{-20}p^{10}$. Thus the exceptional probability in the
+proof of \eqref{eq:mixexception} is $O_{\xi,\kappa}(p^{10})$ by
+Markov's inequality. The additive error in that estimate was the
+only source of $p^4$ in \eqref{eq:mixture}. Substitution gives
+\eqref{eq:tenth}. Under the contact hypothesis,
+\eqref{eq:quantileV} absorbs the error for $p\le c_2 n^{-1/3}$
+since $n^2p^8$ and $n^3p^9$ are then uniformly small.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing problem
+and functional Mahler's conjecture}, 2024,
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}.
+
+\bibitem{Goel2026TV}
+D.~Goel, \emph{Symmetric Convex Bodies within a Small Dimension-Free
+Total Variation Distance of the Cube Satisfy the Sharp Slicing
+Conjecture}, 2026,
+\href{https://doi.org/10.5281/zenodo.25678434}{doi:10.5281/zenodo.25678434}.
+\end{thebibliography}
+\end{document}
