@@ -1,0 +1,196 @@
+version: v0.4
+project:
+  name: "Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds"
+  description: >-
+    For origin-symmetric convex bodies in fixed dimension n ≥ 2,
+    Theorem 2.1 proves the local midpoint comparison for small positive
+    relative loss with sharp examples. Theorem 3.1 reduces the symmetric
+    cube conjecture including equality to the comparison at all global
+    minimizers, using the path of Lemma 3.2. Theorem 4.1 gives an entropy
+    formula for continuous compactly supported densities. Lemma 5.1
+    controls nonnegative convex Lipschitz functions on cube faces
+    vanishing at their centers. Theorem 6.1 gives bounds for sparse
+    intersections under bounded incidence and size, local axis contacts
+    and small individual losses. Theorem 7.1 gives sharp variance bounds
+    for unconditional bodies in the cube. Theorem 8.1 gives a dimension-free
+    expansion for bodies in the cube with loss at most one half. For
+    unconditional bodies in the cube with small loss, Theorems 10.1 and
+    12.1 give section estimates. For unconditional bodies in the cube
+    with axis contacts and sufficiently small positive loss, Theorem
+    11.1 gives the section variance lower bound. For unconditional
+    bodies in the cube with axis contacts, Theorem 9.1 gives an
+    explicit lower bound for positive loss at most a constant times
+    n^(-20), and Theorem 12.1 proves strict comparison for positive
+    loss at most a constant times n^(-1/3).
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.PR, math.FA, math.IT]
+  msc2020: [52A23, 52A40, 60E15, 94A17]
+sources:
+- title: "Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25694150"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25695130
+  relationship: formalizes
+  note: "Version 2, December 27, 2026, DOI 10.5281/zenodo.25695130."
+related_formalizations:
+- id: "https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/commit/893759b121243e0a920c76237985477a3331018d"
+  relationship: builds-on
+  note: >-
+    The new minimizer equivalence in Theorem 3.1 uses the earlier
+    local equality criterion for origin-symmetric convex bodies
+    between homothetic boxes. The proof of CubeLocal.theorem_1_1
+    is included with relocated imports and unused results omitted.
+- id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  relationship: builds-on
+  note: "Finite product integration, Efron–Stein inequality and maximal ellipsoids."
+- id: "https://github.com/google-deepmind/formal-papers/commit/a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+  relationship: builds-on
+  note: "Gauge norm of a symmetric convex body."
+- id: "https://github.com/kajitetsuya/lean-empirical-process/commit/4e877e526d31a52bf60042dcdfa171d808966210"
+  relationship: builds-on
+  note: "Tensorization of entropy."
+- id: "https://github.com/LeanPool/lean-pool/commit/ede55b0455a05c132cc423ba48e64d36c0958b00"
+  relationship: builds-on
+  note: "One-dimensional and product forms of the Prékopa–Leindler inequality."
+- id: "https://github.com/sarimsarfraz/log-rank/commit/b237825eaf188a7d6307686c26705a9b7a9623ff"
+  relationship: builds-on
+  note: "Brouwer fixed point theorem and supporting declarations."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds"
+  abstract: >-
+    For an origin-symmetric convex body K, let G be twice log volume
+    minus log covariance determinant minus n log 12. Translate K by
+    plus and minus the midpoint of two independent uniform points of K
+    and intersect the translates. For sufficiently small positive
+    relative loss in each fixed dimension at least two, the expected G
+    of the intersection is at most twice G of K. For a family of
+    two-coordinate cuts the ratio tends to two as depth decreases
+    to zero from above. The comparison at global
+    minimizers is equivalent to the symmetric cube conjecture including
+    its equality cases. In dimensions n ≥ 2, the comparison holds for
+    cube intersections with origin-symmetric convex constraints of bounded
+    size and incidence containing their coordinate unit vectors and with
+    sufficiently small individual losses. It holds for unconditional
+    bodies in the cube with axis contacts and positive loss at most a
+    constant times n^(-1/3).
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    All ten numbered theorems and both numbered lemmas of version 2.
+    The proofs assume no results beyond Lean's three standard axioms.
+    Theorem 3.1 is an equivalence. The sign at global minimizers and
+    the global symmetric cube conjecture remain open.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    A finite family of segments suffices in Lemma 3.2. Theorem 3.1 uses
+    an included local equality result. In dimension n at least two,
+    an origin-symmetric convex body with G = 0 between concentric
+    homothetic parallelepipeds of ratio at most 1 + 10^(-6)/n is
+    a parallelepiped. Theorems 4.1 and 7.1 include dimension one.
+    In Sections 5 to 12 the loss is the missing fraction of the coordinate cube.
+    In Theorem 6.1, indexed constraints may have identical coordinate sets.
+    The local coordinate neighborhoods have graph radius two. The error of order 3/2 is absorbed by
+    smallness of each loss in the bound for G and by the logarithm in
+    the deficit bound. The comparison covers the numbered statements.
+    Equation (4.1) for the deficit in terms of the normalized sum
+    and equation (4.3) combining it with Theorem 4.1 are outside
+    the formalization. Placeholder counts refer to the solution.
+    The challenge contains twelve deliberately open statements.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Midpoint
+  statements:
+  - source: >-
+      Theorem 2.1. In each fixed dimension n ≥ 2 and for origin-symmetric convex bodies of sufficiently small positive relative loss, the deficit has a dimension-dependent lower bound. For the cut |x₁+x₂| ≤ 2−a with relative loss r, the deficit divided by r^(3/2) log(1/r) tends to 8 and the ratio of expected G to G of the cut tends to 2 as a decreases to zero from above.
+    lean: Midpoint.local_comparison
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 3.1. In each fixed dimension n ≥ 2, the symmetric cube bound including equality for all origin-symmetric convex bodies is equivalent to nonnegative deficit at all global minimizers of G on that class.
+    lean: Midpoint.rigidity
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Lemma 3.2. From any origin-symmetric convex body in dimension n ≥ 2 there is a Hausdorff-continuous path to a parallelepiped, through bodies in the Hausdorff closure of positive dilates of descendants generated by interior displacements.
+    lean: Midpoint.erosion_path
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 4.1. In positive dimension, take a continuous nonnegative probability density with compact support in the interior of a closed coordinate box. All column costs are positive for the admissible fields, and the entropy identity uses their supremum of the objective.
+    lean: Midpoint.entropy_dual
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Lemma 5.1. In face dimension h ≥ 1, the lower bound holds for nonnegative convex Lipschitz functions on the cube that vanish at its center. The constant depends only on h.
+    lean: Midpoint.face_estimate
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 6.1. For n ≥ 2 and positive bounds k and b on arity and incidence, use nonempty coordinate sets and origin-symmetric convex bodies in the respective cubes containing their coordinate unit vectors. Each excluded fraction must be sufficiently small in terms of k and b alone.
+    lean: Midpoint.sparse_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.1. In each positive dimension, for unconditional convex bodies contained in the cube, the variances under the cube midpoint law are at most M/6 and 2M/3. Here M integrates the sum of the coordinate weights over the missing set against uniform cube probability. Each smaller coefficient fails for a body with positive M.
+    lean: Midpoint.sharp_variances
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 8.1. For origin-symmetric convex bodies inside the cube in dimension n ≥ 2 with loss at most one half, the expansion has exponent 4/3 in general and 8/5 under unconditionality.
+    lean: Midpoint.expansion
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 9.1. In dimension n ≥ 2, for unconditional convex bodies in the cube with axis contacts and positive loss at most an absolute constant times n⁻²⁰, the quantitative comparison holds.
+    lean: Midpoint.polynomial_range
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 10.1. For unconditional convex bodies in the cube in dimension n ≥ 2, the fourth-power error holds at small loss. The n⁻² range needs axis contacts and positive loss. The inner-box alternative requires K to contain the product of the intervals [−1+τⱼ, 1−τⱼ], with 0 ≤ τⱼ < 1 and the sum of τⱼ log(e/τⱼ) at most an absolute constant.
+    lean: Midpoint.mixtures
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 11.1. In dimension n ≥ 2, for unconditional convex bodies in the cube with axis contacts and positive loss, the variance bound holds at small loss and the deficit comparison holds up to loss of order 1/n.
+    lean: Midpoint.quartiles
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 12.1. In dimension n ≥ 2, for unconditional convex bodies in the cube, the tenth-power error holds at small loss. With axis contacts the strict comparison holds for positive loss at most an absolute constant times n^(−1/3).
+    lean: Midpoint.higher_moment_range
+    module: RegistryChallenge
+    status: proved

@@ -1,0 +1,46 @@
+Third-party sources in the Lean formalization
+
+The gauge and ellipsoid constructions, variance and entropy inequalities, their sources,
+and the changes made in adapting them are described in lean/THIRD_PARTY.md.
+
+Lean Pool
+Copyright the Lean Pool contributors and the respective project authors.
+The two files in lean/Midpoint/External/KLS are adapted from the KLS
+contribution originally published under the Apache License, Version 2.0.
+LeanPool/KLS  https://github.com/human-ai-mathematics/kls-lean
+See lean/licenses/LeanPool-Apache-2.0.txt for the license.
+
+The following Lean files adapt selections from outside sources.
+The source URLs give the revisions. The changes include module
+headers, imports, local notation and removal of unrelated declarations.
+All the adapted code below retains its Apache 2.0 terms.
+
+Tau Ceti contributors, copyright 2026.
+lean/Midpoint/External/TauCeti
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+The license is in lean/licenses/TauCeti-Apache-2.0.txt.
+
+Tetsuya Kaji, copyright 2026. Taken from Lean Empirical Process.
+lean/Midpoint/External/EmpiricalProcess/Entropy.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Probability/EntropyMethod.lean
+The license is in lean/licenses/TauCeti-Apache-2.0.txt.
+
+Google DeepMind Formal Papers contributors, the gauge construction.
+lean/Midpoint/External/PaperLib/Geometry/Convex/MinkowskiNorm.lean
+https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Geometry/Convex/MinkowskiNorm.lean
+The license is in lean/licenses/FormalPapers-Apache-2.0.txt.
+
+Sarim Sarfraz and the log-rank contributors, selected Brouwer declarations.
+The license is in lean/licenses/LogRank-Apache-2.0.txt.
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Adjacent.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Extensions.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Faces.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Grid.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Main.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Mesh.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Orders.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Parity.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Redundant.lean
+lean/Midpoint/Support/CubeLocal/Brouwer/LogRank/Brouwer/Simplex.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/
+Each file header gives its matching source file.
